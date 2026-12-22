@@ -6609,6 +6609,7 @@ box.innerHTML = visible.map(fx => {
   avatar: currentPlayerProfile?.avatar || '',
   createdAt: currentPlayerProfile?.createdAt || new Date().toISOString()
 };
+await registrationUser.getIdToken(true);
         await setDoc(
           doc(db, 'artifacts', appId, 'public', 'data', 'players', registrationUser.uid),
           playerProfile,
@@ -6638,7 +6639,7 @@ box.innerHTML = visible.map(fx => {
           message = 'এই ইমেইল অন্য একটি অ্যাকাউন্টে যুক্ত আছে। Player Login করুন।';
         }
 
-        showToast(message, 'error');
+        showToast(`${message} (${accountError.code || accountError.message})`, 'error');
         return;
       }
       // ==================== END PLAYER ACCOUNT ====================
