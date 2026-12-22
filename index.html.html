@@ -4,7 +4,21 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>বাংলার ই-ফুটবল চ্যাম্পিয়নশিপ | অফিশিয়াল টুর্নামেন্ট ও রেজিস্ট্রেশন পোর্টাল</title>
+  <meta name="description" content="বাংলার ই-ফুটবল চ্যাম্পিয়নশিপ — eFootball™ টুর্নামেন্টের অফিশিয়াল রেজিস্ট্রেশন, ফিক্সচার, পয়েন্ট টেবিল ও লিডারবোর্ড এক জায়গায়।" />
+<meta name="theme-color" content="#6E261B" />
+
+<!-- Facebook / WhatsApp share preview -->
+<meta property="og:type" content="website" />
+<meta property="og:locale" content="bn_BD" />
+<meta property="og:title" content="বাংলার ই-ফুটবল চ্যাম্পিয়নশিপ" />
+<meta property="og:description" content="এখনই রেজিস্ট্রেশন করুন — অফিশিয়াল eFootball™ টুর্নামেন্ট পোর্টাল।" />
+<!-- <meta property="og:image" content="https://your-site.com/banner.jpg" /> -->
+
+<!-- Favicon (alada file lagbe na) -->
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>⚽</text></svg>" />
   <!-- Tailwind CSS -->
+   <link rel="preconnect" href="https://cdn.tailwindcss.com">
+<link rel="preconnect" href="https://cdnjs.cloudflare.com" crossorigin>
   <script src="https://cdn.tailwindcss.com"></script>
   <!-- Google Fonts: Hind Siliguri, Noto Serif Bengali & Cinzel -->
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -202,6 +216,68 @@
     ::-webkit-scrollbar-track { background: #F7F0E3; }
     ::-webkit-scrollbar-thumb { background: #8C3223; border-radius: 9999px; }
     ::-webkit-scrollbar-thumb:hover { background: #521A12; }
+        /* যাদের ডিভাইসে "Reduce motion" চালু, তাদের জন্য অ্যানিমেশন বন্ধ */
+    @media (prefers-reduced-motion: reduce) {
+      .animate-marquee,
+      .animate-mandala,
+      .animate-float-bob,
+      .animate-notice-float,
+      .animate-crown,
+      .timer-tick,
+      .pitch-node,
+      .card-shimmer::after {
+        animation: none !important;
+      }
+      .reveal-node {
+        opacity: 1;
+        transform: none;
+        transition: none;
+      }
+      .tilt-surface {
+        transition: none;
+      }
+      html.scroll-smooth {
+        scroll-behavior: auto;
+      }
+    }
+
+/* ===== UNIFIED TOP NAVIGATION BUTTON DESIGN ===== */
+
+header nav a,
+header nav button,
+header a[href="#registrationSection"],
+header button[onclick="openAdminModal()"],
+header button[onclick="switchAppPage('tournaments')"],
+#navPlayerAccountBtn,
+#mobileNavDrawer a,
+#mobileNavDrawer button {
+
+  background: #FCF9F2 !important;
+  color: #6E261B !important;
+  border: 1px solid rgba(110, 38, 27, 0.45) !important;
+
+  border-radius: 9999px !important;
+  font-weight: 700 !important;
+  box-shadow: none !important;
+
+  transition: all 0.25s ease !important;
+}
+
+header nav a:hover,
+header nav button:hover,
+header a[href="#registrationSection"]:hover,
+header button[onclick="openAdminModal()"]:hover,
+header button[onclick="switchAppPage('tournaments')"]:hover,
+#navPlayerAccountBtn:hover,
+#mobileNavDrawer a:hover,
+#mobileNavDrawer button:hover {
+
+  background: #3B2118 !important;
+  color: #FFFFFF !important;
+  border-color: #D9822B !important;
+  transform: translateY(-1px);
+}
+
   </style>
 </head>
 <body class="font-sans antialiased selection:bg-terracotta-700 selection:text-parchment-50 overflow-x-hidden relative">
@@ -583,9 +659,7 @@
         </h2>
       </div>
       <div class="flex items-center gap-2">
-        <button onclick="openAdminModal(); switchAdminTab('tournaments');" class="hidden sm:inline-flex items-center gap-1.5 bg-espresso hover:bg-terracotta-800 text-turmeric-400 px-4 py-2 rounded-full text-xs font-bold shadow">
-          <i class="fa-solid fa-plus"></i> নতুন টুর্নামেন্ট যোগ করুন (Admin)
-        </button>
+       
         <button onclick="switchAppPage('tournaments')" class="inline-flex items-center gap-1.5 bg-terracotta-700 hover:bg-terracotta-800 text-parchment-50 px-5 py-2.5 rounded-full text-xs sm:text-sm font-extrabold shadow-md transition-all">
           <span>সব টুর্নামেন্ট ও বিস্তারিত দেখুন</span>
           <i class="fa-solid fa-arrow-right"></i>
@@ -685,7 +759,7 @@
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block text-xs font-extrabold text-espresso mb-1.5">Konami User ID *</label>
-                <input type="text" id="regKonamiId" required placeholder="ASAA-982-410-221" class="w-full px-4 py-2.5 rounded-xl bg-white border border-terracotta-700/25 focus:border-terracotta-700 outline-none text-sm font-mono uppercase" />
+                <input type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" id="regKonamiId" required placeholder="ASAA-982-410-221" class="w-full px-4 py-2.5 rounded-xl bg-white border border-terracotta-700/25 focus:border-terracotta-700 outline-none text-sm font-mono uppercase" />
               </div>
               <div>
                 <label class="block text-xs font-extrabold text-espresso mb-1.5">বিভাগ / জেলা *</label>
@@ -711,7 +785,7 @@
               </div>
               <div>
                 <label class="block text-xs font-extrabold text-espresso mb-1.5">হোয়াটসঅ্যাপ নম্বর *</label>
-                <input type="tel" id="regWhatsapp" required placeholder="০১৭১১-XXXXXX" class="w-full px-4 py-2.5 rounded-xl bg-white border border-terracotta-700/25 focus:border-terracotta-700 outline-none text-sm" />
+                <input type="tel" inputmode="tel" autocomplete="tel" id="regWhatsapp" required placeholder="০১৭১১-XXXXXX" class="w-full px-4 py-2.5 rounded-xl bg-white border border-terracotta-700/25 focus:border-terracotta-700 outline-none text-sm" />
               </div>
             </div>
 
@@ -761,7 +835,7 @@
               <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
                 <div id="homeRegTrxWrap">
                   <label class="block text-xs font-bold text-espresso mb-1">bKash / Nagad TrxID (৮-১৪ অক্ষর) *</label>
-                  <input type="text" id="regTrxId" required minlength="6" maxlength="18" placeholder="যেমন: BKA89X72PL" class="w-full px-3.5 py-2 rounded-xl bg-white border border-terracotta-700/25 focus:border-terracotta-700 outline-none text-sm font-mono uppercase" />
+                  <input type="text" id="regTrxId" required minlength="8" maxlength="14" placeholder="যেমন: BKA89X72PL" class="w-full px-3.5 py-2 rounded-xl bg-white border border-terracotta-700/25 focus:border-terracotta-700 outline-none text-sm font-mono uppercase" />
                 </div>
                 <div id="homeRegScreenshotWrap">
                   <label class="block text-xs font-bold text-espresso mb-1">স্কোয়াড ও পেমেন্ট স্ক্রিনশট আপলোড *</label>
@@ -947,9 +1021,8 @@
           <h4 class="font-serif font-extrabold text-lg text-forest-800">অফিশিয়াল ম্যাচ সূচি ও রেজাল্ট ভেরিফিকেশন</h4>
           <p class="text-xs sm:text-sm text-espresso/80">ম্যাচ শেষে খেলোয়াড়রা স্কোরবোর্ড স্ক্রিনশট জমা দিতে পারবেন এবং <strong>অ্যাডমিন প্যানেল</strong> থেকে অফিশিয়াল স্কোর অনুমোদিত হলে পয়েন্ট টেবিল স্বয়ংক্রিয়ভাবে আপডেট হবে।</p>
         </div>
-        <button onclick="openAdminModal()" class="text-xs font-bold bg-espresso hover:bg-terracotta-800 text-turmeric-400 px-4 py-2.5 rounded-full shadow">
-          <i class="fa-solid fa-sliders mr-1"></i> অ্যাডমিন স্কোর এন্ট্রি
-        </button>
+       
+        <select id="fixturesTournamentSelect" onchange="onStandingsTournamentChange(this.value)" aria-label="টুর্নামেন্ট নির্বাচন করুন" class="px-3 py-2 rounded-xl bg-white border border-forest-700/30 text-xs font-bold text-espresso"></select>
       </div>
 
       <div id="fixturesList" class="grid grid-cols-1 md:grid-cols-2 gap-5">
@@ -981,13 +1054,7 @@
       </div>
 
       <div class="flex flex-wrap items-center gap-2.5">
-        <button
-          onclick="openAdminModal(); switchAdminTab('tournaments');"
-          class="inline-flex items-center gap-2 bg-espresso hover:bg-terracotta-800 text-turmeric-400 font-bold px-4 py-2.5 rounded-full text-xs sm:text-sm shadow transition-all"
-        >
-          <i class="fa-solid fa-plus-circle"></i>
-          <span>নতুন টুর্নামেন্ট যোগ করুন (Admin)</span>
-        </button>
+       
         <button
           onclick="switchAppPage('portal')"
           class="inline-flex items-center gap-2 bg-parchment-50 hover:bg-parchment-200 text-terracotta-800 border-2 border-terracotta-700/30 font-bold px-5 py-2.5 rounded-full text-xs sm:text-sm shadow-xs transition-all"
@@ -1050,7 +1117,7 @@
         <button
           id="lbAdminManageBtn"
           onclick="openAdminModal(); switchAdminTab('leaderboard');"
-          class="inline-flex items-center gap-2 bg-espresso hover:bg-terracotta-800 text-turmeric-400 font-bold px-4 py-2.5 rounded-full text-xs sm:text-sm shadow transition-all"
+          class="hidden inline-flex items-center gap-2 bg-espresso hover:bg-terracotta-800 text-turmeric-400 font-bold px-4 py-2.5 rounded-full text-xs sm:text-sm shadow transition-all"
         >
           <i class="fa-solid fa-user-pen"></i>
           <span>লিডারবোর্ড কন্ট্রোল (Admin)</span>
@@ -1197,7 +1264,7 @@
           <p class="text-espresso/75">সাধারণ ভিজিটর ও খেলোয়াড়রা নিচের সকল অফিশিয়াল নোটিশ ও ছবি দেখতে পারবেন।</p>
         </div>
       </div>
-      <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-2 bg-espresso hover:bg-terracotta-800 text-turmeric-400 font-extrabold px-5 py-2.5 rounded-full text-xs sm:text-sm shadow transition-all">
+      <button type="button" onclick="openAdminModal()" class="hidden inline-flex items-center gap-2 bg-espresso hover:bg-terracotta-800 text-turmeric-400 font-extrabold px-5 py-2.5 rounded-full text-xs sm:text-sm shadow transition-all">
         <i class="fa-solid fa-key"></i>
         <span>অ্যাডমিন লগইন করে নোটিশ যোগ করুন</span>
       </button>
@@ -1312,7 +1379,7 @@
           <p class="text-espresso/75">সবাই নিচের চলমান পোলগুলোতে নিজের পছন্দের অপশনে ভোট দিতে পারবেন।</p>
         </div>
       </div>
-      <button type="button" onclick="openAdminModal()" class="inline-flex items-center gap-2 bg-espresso hover:bg-terracotta-800 text-turmeric-400 font-extrabold px-5 py-2.5 rounded-full text-xs sm:text-sm shadow transition-all">
+      <button type="button" onclick="openAdminModal()" class="hidden inline-flex items-center gap-2 bg-espresso hover:bg-terracotta-800 text-turmeric-400 font-extrabold px-5 py-2.5 rounded-full text-xs sm:text-sm shadow transition-all">
         <i class="fa-solid fa-key"></i>
         <span>অ্যাডমিন লগইন করে পোল যোগ করুন</span>
       </button>
@@ -1427,7 +1494,7 @@
             <div>
               <label class="block text-xs font-extrabold text-espresso mb-1">Konami User ID *</label>
               <div class="relative">
-                <input type="text" id="anaKonamiId" required placeholder="ASAA-741-902-118" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-terracotta-700/25 focus:border-terracotta-700 outline-none text-sm font-mono uppercase" />
+                <input type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" id="anaKonamiId" required placeholder="ASAA-741-902-118" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-terracotta-700/25 focus:border-terracotta-700 outline-none text-sm font-mono uppercase" />
               </div>
               <p id="anaDbMatchHint" class="hidden text-[11px] font-bold text-forest-700 mt-1">
                 <i class="fa-solid fa-circle-check"></i> টুর্নামেন্ট ডাটাবেসে এই আইডি পাওয়া গেছে!
@@ -1933,7 +2000,7 @@
 
   <!-- ==================== FULL NOTICE DETAILS MODAL ==================== -->
   <div id="noticeDetailModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-espresso/70 backdrop-blur-xs">
-    <div id="noticeDetailModalContent" class="bg-parchment-50 border-2 border-turmeric-500 rounded-3xl max-w-lg w-full max-h-[90vh] overflow-y-auto shadow-2xl p-6 relative"></div>
+    <div id="noticeDetailModalContent" class="bg-parchment-50 border-2 border-turmeric-500 rounded-3xl max-w-4xl w-full max-h-[92vh] overflow-y-auto shadow-2xl p-4 sm:p-6 relative"></div>
   </div>
 
   <!-- ==================== CLUB PROFILE & STARTING XI MODAL ==================== -->
@@ -1986,7 +2053,7 @@
         </div>
         <h3 class="font-serif font-extrabold text-2xl text-espresso">Firebase Admin Verification</h3>
         <p class="text-xs text-espresso/75 leading-relaxed">
-          অনুমোদিত অ্যাডমিন Email ও Password দিয়ে লগইন করুন। লগইনের পর Firestore <code class="bg-parchment-200 px-1.5 py-0.5 rounded font-mono text-terracotta-800">admins/{UID}</code> ডকুমেন্ট ও <code class="bg-parchment-200 px-1.5 py-0.5 rounded font-mono text-forest-800">active: true</code> যাচাই করা হবে।
+          অনুমোদিত অ্যাডমিন Email ও Password দিয়ে লগইন করুন।
         </p>
         <form id="adminLoginForm" class="space-y-3 text-left">
           <div>
@@ -2051,6 +2118,22 @@
 
         <!-- ==================== ADMIN TAB: TOURNAMENT MANAGER (CREATE NEW & EDIT OLD/NEW TOURNAMENTS) ==================== -->
         <div id="admPanel-tournaments" class="adm-panel space-y-5">
+
+<div class="bg-[#E3F1E1] border-2 border-forest-700/30 rounded-2xl p-4 space-y-2">
+  <label for="featuredTournamentSelect" class="block font-extrabold text-forest-900 text-sm">
+    🟢 Homepage-এ প্রদর্শিত চলমান টুর্নামেন্ট নির্বাচন
+  </label>
+  <select id="featuredTournamentSelect" class="w-full px-3 py-2.5 rounded-xl bg-white border border-forest-700/40 font-bold text-sm">
+    <option value="">টুর্নামেন্ট নির্বাচন করুন</option>
+  </select>
+  <p class="text-xs text-forest-800">
+    এখানে নির্বাচিত টুর্নামেন্টের নাম Homepage-এর সবুজ Live লাইটের পাশে দেখাবে।
+  </p>
+  <button type="button" onclick="saveFeaturedTournament()" class="px-4 py-2 bg-forest-700 hover:bg-forest-800 text-white rounded-xl font-bold text-xs">
+    নির্বাচন Save করুন
+  </button>
+</div>
+
           <div class="flex flex-wrap items-center justify-between gap-3 bg-white p-4 rounded-2xl border border-turmeric-500/50">
             <div>
               <h4 class="font-serif font-extrabold text-lg text-espresso flex items-center gap-2">
@@ -2345,12 +2428,10 @@
                 <i class="fa-solid fa-crown text-turmeric-600"></i>
                 <span>লিডারবোর্ড কন্ট্রোল সেন্টার (সাপ্তাহিক / মাসিক / বাৎসরিক Top 20)</span>
               </h4>
-              <p class="text-xs text-espresso/75 mt-0.5">যেকোনো ক্যাটাগরিতে প্লেয়ারের ছবি আপলোড, নাম, ক্লাব, পয়েন্ট এবং জয়-পরাজয় যুক্ত বা এডিট করুন।</p>
+              <p class="text-xs text-espresso/75 mt-0.5">পয়েন্ট ও জয়-পরাজয় ম্যাচ ফলাফল থেকে নিজে থেকে হিসাব হয়। এখানে শুধু প্লেয়ারের ছবি ও ব্যাজ বদলানো যায়।</p>
             </div>
             <div class="flex flex-wrap items-center gap-2">
-              <button type="button" onclick="openAdminLbPlayerEditor(null)" class="px-4 py-2 bg-forest-700 hover:bg-forest-800 text-parchment-50 text-xs font-extrabold rounded-full shadow">
-                <i class="fa-solid fa-user-plus mr-1"></i> + নতুন প্লেয়ার যোগ করুন
-              </button>
+                        
               <button type="button" onclick="closeAdminModal(); switchAppPage('leaderboard');" class="px-4 py-2 bg-terracotta-700 hover:bg-terracotta-800 text-parchment-50 text-xs font-extrabold rounded-full shadow">
                 <i class="fa-solid fa-eye mr-1"></i> লিডারবোর্ড দেখুন
               </button>
@@ -2505,17 +2586,7 @@
                 </div>
               </div>
 
-              <div class="bg-parchment-100 p-3 rounded-xl border border-terracotta-700/15">
-                <p class="font-bold text-terracotta-800 mb-2">পয়েন্ট টেবিল পরিসংখ্যান (সরাসরি এডিট করুন):</p>
-                <div class="grid grid-cols-6 gap-2">
-                  <div><label class="font-bold">MP</label><input type="number" id="editStatMp" min="0" class="w-full px-2 py-1 rounded border bg-white"/></div>
-                  <div><label class="font-bold">W</label><input type="number" id="editStatW" min="0" class="w-full px-2 py-1 rounded border bg-white"/></div>
-                  <div><label class="font-bold">D</label><input type="number" id="editStatD" min="0" class="w-full px-2 py-1 rounded border bg-white"/></div>
-                  <div><label class="font-bold">L</label><input type="number" id="editStatL" min="0" class="w-full px-2 py-1 rounded border bg-white"/></div>
-                  <div><label class="font-bold">GF</label><input type="number" id="editStatGf" min="0" class="w-full px-2 py-1 rounded border bg-white"/></div>
-                  <div><label class="font-bold">GA</label><input type="number" id="editStatGa" min="0" class="w-full px-2 py-1 rounded border bg-white"/></div>
-                </div>
-              </div>
+
 
               <div class="bg-[#E3F1E1] p-3 rounded-xl border border-forest-700/20">
                 <p class="font-bold text-forest-800 mb-2">১১ জনের মূল একাদশ (Starting XI) খেলোয়াড় এডিট:</p>
@@ -2546,8 +2617,15 @@
         <!-- ADMIN TAB 3: FIXTURES & LIVE SCORE ENTRY -->
         <div id="admPanel-fixtures" class="adm-panel hidden space-y-4">
           <h4 class="font-serif font-extrabold text-lg text-forest-800">নতুন ম্যাচ ফিক্সচার তৈরি ও অফিশিয়াল স্কোর আপডেট</h4>
-          <form id="adminCreateFixtureForm" class="bg-white p-4 rounded-2xl border border-terracotta-700/20 grid grid-cols-1 sm:grid-cols-5 gap-2.5 text-xs">
+          <form id="adminCreateFixtureForm" class="bg-white p-4 rounded-2xl border border-terracotta-700/20 grid grid-cols-1 sm:grid-cols-6 gap-2.5 text-xs">
             <select id="admHomeClub" class="px-3 py-2 rounded-xl bg-parchment-50 border font-bold"></select>
+            <select
+  id="admFixtureTournament"
+    onchange="refreshFixtureClubOptions()"
+  required
+  class="px-3 py-2 rounded-xl bg-parchment-50 border font-bold"
+>
+</select>
             <select id="admAwayClub" class="px-3 py-2 rounded-xl bg-parchment-50 border font-bold"></select>
             <input type="text" id="admRoundName" placeholder="রাউন্ড (যেমন: কোয়ার্টার ফাইনাল)" required class="px-3 py-2 rounded-xl border" />
             <input type="text" id="admRoundTime" placeholder="সময় (যেমন: শুক্রবার, রাত ১০টা)" required class="px-3 py-2 rounded-xl border" />
@@ -2661,7 +2739,7 @@
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <div>
             <label class="block font-extrabold text-espresso mb-1">Konami User ID *</label>
-            <input type="text" id="plRegKonami" required placeholder="ASAA-XXX-XXX-XXX" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-terracotta-700/25 font-mono uppercase" />
+            <input type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" id="plRegKonami" required placeholder="ASAA-XXX-XXX-XXX" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-terracotta-700/25 font-mono uppercase" />
           </div>
           <div>
             <label class="block font-extrabold text-espresso mb-1">বিভাগ / জেলা *</label>
@@ -2698,8 +2776,15 @@
   <!-- ==================== FIREBASE CLOUD + MULTI-TOURNAMENT, LEADERBOARD & PORTAL ENGINE ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInWithEmailAndPassword, createUserWithEmailAndPassword, signOut, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+   import {
+  getAuth,
+  signInWithEmailAndPassword,
+  createUserWithEmailAndPassword,
+  signOut,
+  onAuthStateChanged,
+  signInAnonymously
+} from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+   import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // ==================== USER FIREBASE PROJECT CONFIGURATION ====================
     const firebaseConfig = {
@@ -2716,6 +2801,15 @@
     window.toBn = function(val) {
       return val.toString().replace(/\d/g, d => bnDigits[d]);
     };
+    function esc(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;')
+    .replace(/'/g, '&#39;');
+}
+window.esc = esc;
 
     function formatBnNumber(num) {
       const n = Number(num) || 0;
@@ -2875,7 +2969,7 @@
       paymentNumber: "০১৭১১-৯৯৮৮৭৭ (Personal)",
       supportWhatsapp: "+৮৮০ ১৭১১-৯৯৮৮৭৭",
       location: "সিলেট সদর, বাংলাদেশ",
-      countdownEnd: new Date(Date.now() + 4 * 86400000 + 18 * 3600000).toISOString().slice(0, 16),
+    countdownEnd: "2026-12-25T18:00",
       pitchTitle: "✦ ট্যাকটিক্যাল ফর্মেশন: ৪-২-১-৩ কুইক কাউন্টার ✦",
       pitchXI: {
         CF: "CF ১০২", LWF: "LWF ১০০", RWF: "RWF ১০১",
@@ -3113,6 +3207,8 @@
     let isAdminUnlocked = false;
     let verifiedAdminProfile = null;
     let currentPlayerProfile = null;
+    let privateRegs = {};
+let privateUnsub = null;
     let tempPlayerAvatarBase64 = null;
     let db = null;
     let auth = null;
@@ -3141,8 +3237,21 @@
         reader.readAsDataURL(file);
       });
     }
-
+function watchPrivateRegs() {
+  if (!isAdminUnlocked) {
+    if (privateUnsub) privateUnsub();
+    privateUnsub = null;
+    privateRegs = {};
+    return;
+  }
+  if (privateUnsub || !db) return;
+  privateUnsub = onSnapshot(collection(db, 'artifacts', appId, 'public', 'data', 'registrationsPrivate'), snap => {
+    privateRegs = Object.fromEntries(snap.docs.map(d => [d.id, d.data()]));
+    renderAdminClubsList();
+  });
+}
     function syncAdminAccessUI() {
+      watchPrivateRegs();
       const noticeLock = document.getElementById('noticeAdminLockBanner');
       const noticeCreate = document.getElementById('noticeAdminCreateColumn');
       const noticeFeed = document.getElementById('noticeFeedColumn');
@@ -3270,6 +3379,7 @@
           tournaments = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
           localStorage.setItem('bec_tournaments_v1', JSON.stringify(tournaments));
           renderTournamentsEverywhere();
+          applySiteConfigToUI();
           if (isAdminUnlocked) renderAdminTournamentsList();
         }
       }, err => console.warn('Tournaments snapshot error:', err.message));
@@ -3285,33 +3395,51 @@
         }
       }, err => console.warn('Leaderboards snapshot error:', err.message));
 
-      onSnapshot(clubsCol, async snapshot => {
-        if (snapshot.empty) {
-          if (isAdminUnlocked) {
-            for (const c of defaultClubs) {
-              await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'clubs', c.id), c);
-            }
-          }
-        } else {
-          clubs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderAll();
-          if (isAdminUnlocked) renderAdminClubsList();
-        }
-      }, err => console.warn('Clubs snapshot error:', err.message));
+     
+onSnapshot(clubsCol, async snapshot => {
+  if (snapshot.empty) {
 
-      onSnapshot(fixturesCol, async snapshot => {
-        if (snapshot.empty) {
-          if (isAdminUnlocked) {
-            for (const f of defaultFixtures) {
-              await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'fixtures', f.id), f);
-            }
-          }
-        } else {
-          fixtures = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-          renderFixtures();
-          if (isAdminUnlocked) renderAdminFixturesList();
-        }
-      }, err => console.warn('Fixtures snapshot error:', err.message));
+    // Cloud-এ কোনো Club না থাকলে খালি রাখবে
+    clubs = [];
+    localStorage.setItem('bec_clubs_v1', JSON.stringify(clubs));
+
+    renderAll();
+    if (isAdminUnlocked) renderAdminClubsList();
+
+  } else {
+    clubs = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    localStorage.setItem('bec_clubs_v1', JSON.stringify(clubs));
+
+    renderAll();
+    if (isAdminUnlocked) renderAdminClubsList();
+  }
+}, err => console.warn('Clubs snapshot error:', err.message));
+
+
+     
+onSnapshot(fixturesCol, async snapshot => {
+  if (snapshot.empty) {
+
+    // Cloud-এ কোনো Fixture না থাকলে খালি রাখবে
+    fixtures = [];
+    localStorage.setItem('bec_fixtures_v1', JSON.stringify(fixtures));
+
+    renderFixtures();
+    renderStandings();
+    if (isAdminUnlocked) renderAdminFixturesList();
+
+  } else {
+    fixtures = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
+
+    localStorage.setItem('bec_fixtures_v1', JSON.stringify(fixtures));
+
+    renderFixtures();
+    renderStandings();
+    if (isAdminUnlocked) renderAdminFixturesList();
+  }
+}, err => console.warn('Fixtures snapshot error:', err.message));
+
 
       onSnapshot(noticesCol, async snapshot => {
         if (snapshot.empty) {
@@ -3371,20 +3499,34 @@
                 renderAdminFixturesList();
                 renderAdminRulesAndDivisions();
               }
-            } else {
-              // Signed-in user is a regular Player account (not admin) -> load Player Profile
-              isAdminUnlocked = false;
-              verifiedAdminProfile = null;
-              syncAdminAccessUI();
-              await loadOrCreatePlayerProfile(currentUser);
-            }
-          } else {
-            isAdminUnlocked = false;
-            verifiedAdminProfile = null;
-            currentPlayerProfile = null;
-            updatePlayerNavUI();
-            syncAdminAccessUI();
-          }
+           } else {
+  // Anonymous user: allow voting, but do not create a Player Profile
+  isAdminUnlocked = false;
+  verifiedAdminProfile = null;
+  syncAdminAccessUI();
+
+  if (!currentUser.isAnonymous) {
+    // Regular signed-in Player account
+    await loadOrCreatePlayerProfile(currentUser);
+  } else {
+    // Anonymous voter
+    currentPlayerProfile = null;
+    updatePlayerNavUI();
+  }
+}
+         } else {
+  isAdminUnlocked = false;
+  verifiedAdminProfile = null;
+  currentPlayerProfile = null;
+  updatePlayerNavUI();
+  syncAdminAccessUI();
+
+  try {
+    await signInAnonymously(auth);
+  } catch (error) {
+    console.error('Anonymous sign-in failed:', error);
+  }
+}
         });
 
         // Attach real-time public listeners immediately (public visitors read without needing login)
@@ -3397,96 +3539,228 @@
     }
 
     // ==================== FIRESTORE & LOCALSTORAGE DATA PERSISTENCE HELPERS ====================
-    async function saveConfigToStore(updatedConfig) {
-      siteConfig = updatedConfig;
-      localStorage.setItem('bec_site_config_v1', JSON.stringify(siteConfig));
-      applySiteConfigToUI();
-      if (db && isAdminUnlocked) {
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'mainConfig'), siteConfig);
-        } catch (err) {
-          console.warn('Cloud config save fallback:', err.message);
-        }
-      }
+   async function saveConfigToStore(updatedConfig) {
+  if (!db || !isAdminUnlocked) {
+    showToast('Cloud সংযোগ নেই অথবা Admin অনুমতি নেই!', 'error');
+    return false;
+  }
+
+  try {
+    // আগে Firestore-এ save হবে
+    await setDoc(
+      doc(db, 'artifacts', appId, 'public', 'data', 'settings', 'mainConfig'),
+      updatedConfig
+    );
+
+    // Cloud save সফল হলে Local Update হবে
+    siteConfig = updatedConfig;
+    localStorage.setItem('bec_site_config_v1', JSON.stringify(siteConfig));
+
+    applySiteConfigToUI();
+
+    return true;
+
+  } catch (err) {
+    console.error('Cloud config save failed:', err);
+    showToast('Settings Cloud-এ save হয়নি!', 'error');
+    return false;
+  }
+}
+
+   
+async function saveTournamentToStore(tObj) {
+  if (!db || !isAdminUnlocked) {
+    showToast('Cloud সংযোগ নেই অথবা Admin অনুমতি নেই!', 'error');
+    return false;
+  }
+
+  try {
+    // আগে Firestore-এ save হবে
+    await setDoc(
+      doc(db, 'artifacts', appId, 'public', 'data', 'tournaments', tObj.id),
+      tObj
+    );
+
+    // Cloud save সফল হলে Local Update হবে
+    const idx = tournaments.findIndex(item => item.id === tObj.id);
+
+    if (idx >= 0) tournaments[idx] = tObj;
+    else tournaments.unshift(tObj);
+
+    localStorage.setItem('bec_tournaments_v1', JSON.stringify(tournaments));
+
+    renderTournamentsEverywhere();
+    renderAdminTournamentsList();
+
+    return true;
+
+  } catch (err) {
+    console.error('Cloud tournament save failed:', err);
+    showToast('Tournament Cloud-এ save হয়নি!', 'error');
+    return false;
+  }
+}
+
+
+  async function deleteTournamentFromStore(tId) {
+  if (!db || !isAdminUnlocked) {
+    showToast('Cloud সংযোগ নেই অথবা Admin অনুমতি নেই!', 'error');
+    return false;
+  }
+
+  try {
+    // আগে Firestore থেকে delete হবে
+    await deleteDoc(
+      doc(db, 'artifacts', appId, 'public', 'data', 'tournaments', tId)
+    );
+
+    // Cloud delete সফল হলে Local Update হবে
+    tournaments = tournaments.filter(item => item.id !== tId);
+
+    localStorage.setItem('bec_tournaments_v1', JSON.stringify(tournaments));
+
+    renderTournamentsEverywhere();
+    renderAdminTournamentsList();
+
+    return true;
+
+  } catch (err) {
+    console.error('Cloud tournament delete failed:', err);
+    showToast('Tournament Cloud থেকে delete হয়নি!', 'error');
+    return false;
+  }
+}
+
+ async function saveClubToStore(clubObj) {
+  if (!db) {
+    showToast('Cloud সংযোগ নেই! Registration save হয়নি।', 'error');
+    return false;
+  }
+
+  const { whatsapp, trxId, ...publicClub } = clubObj;
+
+  try {
+    const batch = writeBatch(db);
+
+    batch.set(
+      doc(db, 'artifacts', appId, 'public', 'data', 'clubs', clubObj.id),
+      publicClub
+    );
+
+    if (whatsapp !== undefined || trxId !== undefined) {
+      const priv = { playerUid: publicClub.playerUid || '' };
+
+      if (whatsapp !== undefined) priv.whatsapp = whatsapp;
+      if (trxId !== undefined) priv.trxId = trxId;
+
+      batch.set(
+        doc(db, 'artifacts', appId, 'public', 'data', 'registrationsPrivate', clubObj.id),
+        priv,
+        { merge: true }
+      );
     }
 
-    async function saveTournamentToStore(tObj) {
-      const idx = tournaments.findIndex(item => item.id === tObj.id);
-      if (idx >= 0) tournaments[idx] = tObj;
-      else tournaments.unshift(tObj);
-      localStorage.setItem('bec_tournaments_v1', JSON.stringify(tournaments));
-      renderTournamentsEverywhere();
-      if (isAdminUnlocked) renderAdminTournamentsList();
-      if (db && isAdminUnlocked) {
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tournaments', tObj.id), tObj);
-        } catch (err) {
-          console.warn('Cloud tournament save fallback:', err.message);
-        }
-      }
-    }
+    await batch.commit();
 
-    async function deleteTournamentFromStore(tId) {
-      tournaments = tournaments.filter(item => item.id !== tId);
-      localStorage.setItem('bec_tournaments_v1', JSON.stringify(tournaments));
-      renderTournamentsEverywhere();
-      if (isAdminUnlocked) renderAdminTournamentsList();
-      if (db && isAdminUnlocked) {
-        try {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'tournaments', tId));
-        } catch (err) {
-          console.warn('Cloud tournament delete fallback:', err.message);
-        }
-      }
-    }
+    const idx = clubs.findIndex(item => item.id === clubObj.id);
 
-    async function saveClubToStore(clubObj) {
-      const idx = clubs.findIndex(item => item.id === clubObj.id);
-      if (idx >= 0) clubs[idx] = clubObj;
-      else clubs.unshift(clubObj);
-      localStorage.setItem('bec_clubs_v1', JSON.stringify(clubs));
-      renderAll();
-      if (isAdminUnlocked) renderAdminClubsList();
-      if (db) {
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'clubs', clubObj.id), clubObj);
-        } catch (err) {
-          console.warn('Cloud club save fallback:', err.message);
-        }
-      }
-    }
+    if (idx >= 0) clubs[idx] = publicClub;
+    else clubs.unshift(publicClub);
 
-    async function deleteClubFromStore(clubId) {
-      clubs = clubs.filter(item => item.id !== clubId);
-      localStorage.setItem('bec_clubs_v1', JSON.stringify(clubs));
-      renderAll();
-      if (isAdminUnlocked) renderAdminClubsList();
-      if (db && isAdminUnlocked) {
-        try {
-          await deleteDoc(doc(db, 'artifacts', appId, 'public', 'data', 'clubs', clubId));
-        } catch (err) {
-          console.warn('Cloud club delete fallback:', err.message);
-        }
-      }
-    }
+    localStorage.setItem('bec_clubs_v1', JSON.stringify(clubs));
 
-    async function saveFixtureToStore(fxObj) {
-      const idx = fixtures.findIndex(item => item.id === fxObj.id);
-      if (idx >= 0) fixtures[idx] = fxObj;
-      else fixtures.unshift(fxObj);
-      localStorage.setItem('bec_fixtures_v1', JSON.stringify(fixtures));
-      renderFixtures();
-      if (isAdminUnlocked) renderAdminFixturesList();
-      if (db) {
-        try {
-          await setDoc(doc(db, 'artifacts', appId, 'public', 'data', 'fixtures', fxObj.id), fxObj);
-        } catch (err) {
-          console.warn('Cloud fixture save fallback:', err.message);
-        }
-      }
-    }
+    renderAll();
+
+    if (isAdminUnlocked) renderAdminClubsList();
+
+    return true;
+
+  } catch (err) {
+    console.error('Cloud club save failed:', err);
+    showToast('Cloud-এ save হয়নি!', 'error');
+    return false;
+  }
+}
+
+   async function deleteClubFromStore(clubId) {
+  if (!db || !isAdminUnlocked) {
+    showToast('Cloud সংযোগ নেই অথবা Admin অনুমতি নেই!', 'error');
+    return false;
+  }
+
+  try {
+    const batch = writeBatch(db);
+
+    batch.delete(
+      doc(db, 'artifacts', appId, 'public', 'data', 'clubs', clubId)
+    );
+
+    batch.delete(
+      doc(db, 'artifacts', appId, 'public', 'data', 'registrationsPrivate', clubId)
+    );
+
+    await batch.commit();
+
+    // Cloud delete সফল হলে Local Update
+    clubs = clubs.filter(item => item.id !== clubId);
+
+    localStorage.setItem('bec_clubs_v1', JSON.stringify(clubs));
+
+    renderAll();
+    renderAdminClubsList();
+
+    return true;
+
+  } catch (err) {
+    console.error('Cloud club delete failed:', err);
+    showToast('Club Cloud থেকে delete হয়নি!', 'error');
+    return false;
+  }
+}
+
+   
+async function saveFixtureToStore(fxObj) {
+
+  // Cloud connection ও Admin permission যাচাই
+  if (!db || !isAdminUnlocked) {
+    showToast('Cloud সংযোগ নেই অথবা Admin অনুমতি নেই!', 'error');
+    return false;
+  }
+
+  // আগে Cloud-এ Save হবে
+  try {
+    await setDoc(
+      doc(db, 'artifacts', appId, 'public', 'data', 'fixtures', fxObj.id),
+      fxObj
+    );
+  } catch (err) {
+    console.error('Cloud fixture save failed:', err);
+    showToast('Cloud-এ Fixture Save হয়নি!', 'error');
+    return false;
+  }
+
+  // Cloud Save সফল হলেই Local Update হবে
+  const idx = fixtures.findIndex(item => item.id === fxObj.id);
+
+  if (idx >= 0) fixtures[idx] = fxObj;
+  else fixtures.unshift(fxObj);
+
+  localStorage.setItem('bec_fixtures_v1', JSON.stringify(fixtures));
+
+  renderFixtures();
+  renderStandings();
+
+  if (isAdminUnlocked) renderAdminFixturesList();
+
+  return true;
+}
+
 
     async function saveNoticeToStore(noticeObj) {
+            if (!isAdminUnlocked) {
+        showToast('শুধুমাত্র অ্যাডমিন Notice প্রকাশ করতে পারবেন!', 'error');
+        return;
+      }
       const idx = notices.findIndex(item => item.id === noticeObj.id);
       if (idx >= 0) notices[idx] = noticeObj;
       else notices.unshift(noticeObj);
@@ -3502,6 +3776,10 @@
     }
 
     async function deleteNoticeFromStore(noticeId) {
+            if (!isAdminUnlocked) {
+        showToast('শুধুমাত্র অ্যাডমিন Notice মুছতে পারবেন!', 'error');
+        return;
+      }
       notices = notices.filter(item => item.id !== noticeId);
       localStorage.setItem('bec_notices_v1', JSON.stringify(notices));
       renderNoticesEverywhere();
@@ -3515,6 +3793,10 @@
     }
 
     async function savePollToStore(pollObj) {
+        if (!isAdminUnlocked) {
+    showToast('শুধুমাত্র অ্যাডমিন পোল পরিবর্তন করতে পারবেন!', 'error');
+    return false;
+  }
       const idx = polls.findIndex(item => item.id === pollObj.id);
       if (idx >= 0) polls[idx] = pollObj;
       else polls.unshift(pollObj);
@@ -3530,6 +3812,10 @@
     }
 
     async function deletePollFromStore(pollId) {
+            if (!isAdminUnlocked) {
+        showToast('শুধুমাত্র অ্যাডমিন Poll মুছতে পারবেন!', 'error');
+        return;
+      }
       polls = polls.filter(item => item.id !== pollId);
       localStorage.setItem('bec_polls_v1', JSON.stringify(polls));
       renderPollsEverywhere();
@@ -3543,6 +3829,10 @@
     }
 
     async function saveLeaderboardsToStore(updatedLb) {
+            if (!isAdminUnlocked) {
+        showToast('শুধুমাত্র অ্যাডমিন Leaderboard পরিবর্তন করতে পারবেন!', 'error');
+        return;
+      }
       leaderboards = updatedLb;
       localStorage.setItem('bec_leaderboards_v1', JSON.stringify(leaderboards));
       renderLeaderboardPage();
@@ -3574,13 +3864,15 @@
       return `<span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-espresso text-turmeric-400 text-[11px] font-extrabold">🏆 সমাপ্ত আসর</span>`;
     }
 
-    window.onStandingsTournamentChange = function() {
-      const sel = document.getElementById('standingsTournamentSelect');
-      if (sel) {
-        selectedStandingsTournamentId = sel.value;
-        renderStandings();
-      }
-    };
+   window.onStandingsTournamentChange = function(val) {
+  const sel = document.getElementById('standingsTournamentSelect');
+  selectedStandingsTournamentId = (typeof val === 'string' && val) ? val : (sel ? sel.value : selectedStandingsTournamentId);
+  const fxSel = document.getElementById('fixturesTournamentSelect');
+  if (sel) sel.value = selectedStandingsTournamentId;
+  if (fxSel) fxSel.value = selectedStandingsTournamentId;
+  renderStandings();
+  renderFixtures();
+};
 
     function renderTournamentsEverywhere() {
       const navBadge = document.getElementById('navTournamentsCountBadge');
@@ -3599,7 +3891,7 @@
                   ${getTournamentStatusBadge(t.status)}
                   <span class="font-serif font-extrabold text-sm text-terracotta-800">${t.totalPrize}</span>
                 </div>
-                <h3 class="font-serif font-extrabold text-base sm:text-lg text-espresso leading-snug line-clamp-2">${t.title}</h3>
+                <h3 class="font-serif font-extrabold text-base sm:text-lg text-espresso leading-snug line-clamp-2">${esc(t.title)}</h3>
                 <p class="text-[11px] font-bold text-espresso/65 mt-1">${t.format}</p>
               </div>
               <div class="mt-3 pt-2.5 border-t border-terracotta-700/12 flex items-center justify-between text-xs font-extrabold">
@@ -3620,7 +3912,7 @@
         const openTourneys = tournaments.filter(t => t.status !== 'completed' && t.regOpen !== false);
         const listToUse = openTourneys.length ? openTourneys : tournaments;
         regSel.innerHTML = listToUse.map(t => `
-          <option value="${t.id}">${t.title} (${t.entryFee} • প্রাইজ: ${t.totalPrize})</option>
+          <option value="${t.id}">${esc(t.title)} (${t.entryFee} • প্রাইজ: ${t.totalPrize})</option>
         `).join('');
         if (listToUse.some(t => t.id === prevVal)) regSel.value = prevVal;
         onHomeRegTournamentChange();
@@ -3630,12 +3922,17 @@
       const stSel = document.getElementById('standingsTournamentSelect');
       if (stSel) {
         stSel.innerHTML = tournaments.map(t => `
-          <option value="${t.id}" class="text-espresso bg-parchment-50">${t.title}</option>
+          <option value="${t.id}" class="text-espresso bg-parchment-50">${esc(t.title)}</option>
         `).join('');
         if (!tournaments.some(t => t.id === selectedStandingsTournamentId) && tournaments[0]) {
           selectedStandingsTournamentId = tournaments[0].id;
         }
         stSel.value = selectedStandingsTournamentId;
+      }
+            const fxSel = document.getElementById('fixturesTournamentSelect');
+      if (fxSel) {
+        fxSel.innerHTML = stSel ? stSel.innerHTML : '';
+        fxSel.value = selectedStandingsTournamentId;
       }
 
       // 4. Admin Clubs Tournament Filter
@@ -3643,7 +3940,7 @@
       if (admFilter) {
         const prevF = admFilter.value;
         admFilter.innerHTML = `<option value="all">সব টুর্নামেন্টের দল (${toBn(clubs.length)})</option>` +
-          tournaments.map(t => `<option value="${t.id}">${t.title}</option>`).join('');
+          tournaments.map(t => `<option value="${t.id}">${esc(t.title)}</option>`).join('');
         if (prevF) admFilter.value = prevF;
       }
 
@@ -3892,7 +4189,7 @@
         (p.konamiId && c.konamiId && c.konamiId.toUpperCase() === p.konamiId.toUpperCase())
       );
 
-      const totalWins = myClubs.reduce((sum, c) => sum + (Number(c.w) || 0), 0);
+      const totalWins = myClubs.reduce((sum, c) => sum + clubStats(c).w, 0);
       document.getElementById('pdStatTournaments').textContent = toBn(myClubs.length);
       document.getElementById('pdStatWins').textContent = toBn(totalWins);
 
@@ -3920,12 +4217,46 @@
                   <span class="px-2.5 py-0.5 rounded-full font-extrabold ${isApproved ? 'bg-[#E3F1E1] text-forest-800' : 'bg-turmeric-400/30 text-terracotta-900'}">
                     ${isApproved ? '✓ অনুমোদিত (Approved)' : '⏳ অ্যাডমিন রিভিউ চলছে'}
                   </span>
-                </div>
-                <p class="text-espresso/75">ক্লাব: <strong>${c.clubName}</strong> • স্ট্রেংথ: <strong>${toBn(c.strength)}</strong> • ম্যাচ: ${toBn(c.mp || 0)} | জয়: ${toBn(c.w || 0)}</p>
+          
+<p class="text-espresso/75">
+  ক্লাব: <strong>${esc(c.clubName)}</strong>
+  • স্ট্রেংথ: <strong>${toBn(c.strength)}</strong>
+  • ম্যাচ: ${toBn(clubStats(c).mp)}
+  | জয়: ${toBn(clubStats(c).w)}
+</p>
+
+${isApproved && c.playerCode ? `
+  <p class="mt-2 text-forest-800 font-extrabold">
+    Official Player Code:
+    <span class="font-mono">${esc(c.playerCode)}</span>
+  </p>
+` : ''}
+
               </div>
-              <button type="button" onclick="openClubModal('${c.id}')" class="px-3.5 py-1.5 rounded-full bg-parchment-200 hover:bg-terracotta-700 hover:text-white text-espresso font-bold">
-                স্কোয়াড দেখুন
-              </button>
+             
+<div class="flex flex-wrap items-center gap-2">
+
+  ${isApproved && c.playerCode ? `
+    <button
+      type="button"
+      onclick="downloadOfficialPlayerPass('${c.id}')"
+      class="px-3.5 py-1.5 rounded-full bg-forest-700 hover:bg-forest-800 text-white font-bold"
+    >
+      <i class="fa-solid fa-download mr-1"></i>
+      Player Pass Download
+    </button>
+  ` : ''}
+
+  <button
+    type="button"
+    onclick="openClubModal('${c.id}')"
+    class="px-3.5 py-1.5 rounded-full bg-parchment-200 hover:bg-terracotta-700 hover:text-white text-espresso font-bold"
+  >
+    স্কোয়াড দেখুন
+  </button>
+
+</div>
+
             </div>
           `;
         }).join('');
@@ -4052,8 +4383,8 @@
                 </span>
               </div>
 
-              <h3 class="font-serif font-extrabold text-2xl text-espresso leading-snug">${t.title}</h3>
-              <p class="text-xs sm:text-sm text-espresso/80 mt-2 leading-relaxed">${t.description}</p>
+              <h3 class="font-serif font-extrabold text-2xl text-espresso leading-snug">${esc(t.title)}</h3>
+              <p class="text-xs sm:text-sm text-espresso/80 mt-2 leading-relaxed">${esc(t.description)}</p>
 
               <!-- Key Specs Grid -->
               <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 my-4 text-xs">
@@ -4125,7 +4456,7 @@
         ? registeredTeams.map(c => `
             <span class="inline-flex items-center gap-1.5 bg-white px-3 py-1.5 rounded-full border border-terracotta-700/20 text-xs font-bold text-espresso">
               <span class="w-2.5 h-2.5 rounded-full" style="background:${c.crestColor || '#2D5A27'}"></span>
-              ${c.clubName} (${c.division})
+              ${esc(c.clubName)} (${esc(c.division)})
             </span>
           `).join('')
         : `<p class="text-xs text-espresso/65">এখনো কোনো দল অনুমোদিত হয়নি — প্রথম দল হিসেবে নিবন্ধন করুন!</p>`;
@@ -4142,8 +4473,8 @@
               ${getTournamentStatusBadge(t.status)}
               <span class="text-xs font-bold text-turmeric-400 bg-white/10 px-3 py-0.5 rounded-full">${t.season}</span>
             </div>
-            <h2 class="font-serif font-extrabold text-2xl sm:text-3xl text-parchment-50">${t.title}</h2>
-            <p class="text-xs sm:text-sm text-parchment-200/85 mt-2 leading-relaxed">${t.description}</p>
+            <h2 class="font-serif font-extrabold text-2xl sm:text-3xl text-parchment-50">${esc(t.title)}</h2>
+            <p class="text-xs sm:text-sm text-parchment-200/85 mt-2 leading-relaxed">${esc(t.description)}</p>
 
             <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4 pt-4 border-t border-turmeric-400/25 text-xs">
               <div><span class="text-parchment-200/70 block">মোট প্রাইজপুল</span><strong class="font-serif text-lg text-turmeric-400">${t.totalPrize}</strong></div>
@@ -4196,7 +4527,7 @@
               <div class="flex flex-wrap items-center justify-between gap-2 border-b border-terracotta-700/15 pb-3">
                 <div>
                   <span class="text-[11px] font-extrabold uppercase text-forest-800">DIRECT TOURNAMENT REGISTRATION</span>
-                  <h4 class="font-serif font-extrabold text-xl text-espresso">“${t.title}”-এ সরাসরি নিবন্ধন করুন</h4>
+                  <h4 class="font-serif font-extrabold text-xl text-espresso">“${esc(t.title)}”-এ সরাসরি নিবন্ধন করুন</h4>
                 </div>
                 <span class="text-xs font-extrabold bg-turmeric-500 text-espresso px-3.5 py-1.5 rounded-full">
                   এন্ট্রি ফি: ${t.entryFee} • স্ট্রেংথ ≤ ${toBn(t.maxStrength)}
@@ -4218,7 +4549,7 @@
                 <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
                   <div>
                     <label class="font-extrabold block mb-1">Konami User ID *</label>
-                    <input type="text" id="mRegKonami" required placeholder="ASAA-XXX-XXX-XXX" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-terracotta-700/25 font-mono uppercase" />
+                    <input type="text" autocapitalize="characters" spellcheck="false" autocomplete="off" id="mRegKonami" required placeholder="ASAA-XXX-XXX-XXX" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-terracotta-700/25 font-mono uppercase" />
                   </div>
                   <div>
                     <label class="font-extrabold block mb-1">বিভাগ / জেলা *</label>
@@ -4244,7 +4575,7 @@
                   </div>
                   <div>
                     <label class="font-extrabold block mb-1">হোয়াটসঅ্যাপ নম্বর *</label>
-                    <input type="tel" id="mRegWhatsapp" required placeholder="০১৭১১-XXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-terracotta-700/25" />
+                    <input type="tel" inputmode="tel" autocomplete="tel" id="mRegWhatsapp" required placeholder="০১৭১১-XXXXXX" class="w-full px-3.5 py-2.5 rounded-xl bg-white border border-terracotta-700/25" />
                   </div>
                 </div>
 
@@ -4265,7 +4596,7 @@
                       ${t.requireTrxId ? `
                         <div>
                           <label class="font-bold block mb-1">bKash / Nagad TrxID *</label>
-                          <input type="text" id="mRegTrxId" required placeholder="যেমন: BKA89X72PL" class="w-full px-3 py-2 rounded-xl bg-white border font-mono uppercase" />
+                          <input type="text" id="mRegTrxId" required  minlength="8" maxlength="14" placeholder="যেমন: BKA89X72PL" class="w-full px-3 py-2 rounded-xl bg-white border font-mono uppercase" />
                         </div>
                       ` : ''}
                       ${t.requireScreenshot ? `
@@ -4305,7 +4636,40 @@
       modal.classList.add('hidden');
       modal.classList.remove('flex');
     };
+         function normalizeBdPhone(raw) {
+      const bn = '০১২৩৪৫৬৭৮৯';
+      let v = String(raw || '')
+        .replace(/[০-৯]/g, d => bn.indexOf(d))
+        .replace(/[\s\-()]/g, '');
+      if (v.startsWith('+88')) v = v.slice(3);
+      else if (v.startsWith('88') && v.length === 13) v = v.slice(2);
+      return v;
+    }
 
+    function validateRegistration({ tournamentId, konamiId, clubName, whatsapp, trxId }) {
+      const phone = normalizeBdPhone(whatsapp);
+      if (!/^01[3-9]\d{8}$/.test(phone)) {
+        return { ok: false, error: 'সঠিক বাংলাদেশি মোবাইল নম্বর দিন (যেমন: 01711234567)' };
+      }
+
+      const trx = String(trxId || '').trim().toUpperCase();
+      if (trx && trx !== 'FREE-ENTRY' && !/^[A-Z0-9]{8,14}$/.test(trx)) {
+        return { ok: false, error: 'TrxID শুধু ইংরেজি অক্ষর ও সংখ্যা হতে হবে (৮–১৪ অক্ষর)' };
+      }
+
+      const kid = String(konamiId || '').trim().toUpperCase();
+      const name = String(clubName || '').trim().toLowerCase();
+      const sameTourney = clubs.filter(c => (c.tournamentId || 'tourney_s4_grand') === tournamentId);
+
+      if (kid && sameTourney.some(c => (c.konamiId || '').toUpperCase() === kid)) {
+        return { ok: false, error: 'এই Konami ID দিয়ে এই টুর্নামেন্টে আগেই নিবন্ধন আছে!' };
+      }
+      if (name && sameTourney.some(c => (c.clubName || '').trim().toLowerCase() === name)) {
+        return { ok: false, error: 'এই ক্লাবের নামে এই টুর্নামেন্টে আগেই নিবন্ধন আছে!' };
+      }
+
+      return { ok: true, whatsapp: phone, trxId: trx };
+    }
     window.submitSpecificTournamentRegistration = async function(e, tourneyId) {
       e.preventDefault();
       const t = tournaments.find(item => item.id === tourneyId);
@@ -4314,6 +4678,17 @@
       const strength = parseInt(document.getElementById('mRegStrength').value, 10);
       if (strength > t.maxStrength) {
         showToast(`টিম স্ট্রেংথ সর্বোচ্চ ${toBn(t.maxStrength)}-এর মধ্যে হতে হবে!`, 'error');
+        return;
+      }
+            const reg = validateRegistration({
+        tournamentId: t.id,
+        konamiId: document.getElementById('mRegKonami').value,
+        clubName: document.getElementById('mRegClub').value,
+        whatsapp: document.getElementById('mRegWhatsapp').value,
+        trxId: document.getElementById('mRegTrxId')?.value
+      });
+      if (!reg.ok) {
+        showToast(reg.error, 'error');
         return;
       }
 
@@ -4326,6 +4701,7 @@
       const extraAns = document.getElementById('mRegExtraAnswer')?.value.trim() || '';
       const newClub = {
         id: 'club_' + Date.now(),
+        playerUid: currentPlayerProfile ? currentPlayerProfile.uid : '',
         tournamentId: t.id,
         clubName: document.getElementById('mRegClub').value.trim(),
         managerName: document.getElementById('mRegManager').value.trim(),
@@ -4333,18 +4709,22 @@
         division: document.getElementById('mRegDivision').value,
         strength,
         playstyle: document.getElementById('mRegPlaystyle').value,
-        whatsapp: document.getElementById('mRegWhatsapp').value.trim(),
-        trxId: (document.getElementById('mRegTrxId')?.value.trim() || 'FREE-ENTRY').toUpperCase(),
+                whatsapp: reg.whatsapp,
+        trxId: reg.trxId || 'FREE-ENTRY',
         extraAnswer: extraAns,
         squadScreenshot: screenshotDataUrl,
         status: 'pending',
         crestColor: '#2D5A27',
         mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0,
-        bio: `${t.title}-এর নিবন্ধিত দল${extraAns ? ' • ' + extraAns : ''}।`,
+        bio: `${esc(t.title)}-এর নিবন্ধিত দল${extraAns ? ' • ' + extraAns : ''}।`,
         startingXI: makeDefaultSquad("P. Čech (100)", "R. Carlos (97)", "P. Maldini (100)", "A. Nesta (99)", "Cafu (98)", "P. Vieira (99)", "L. Matthäus (98)", "J. Cruyff (103)", "Neymar Jr (100)", "Rummenigge (102)", "L. Messi (101)")
       };
 
-      await saveClubToStore(newClub);
+            const mBtn = e.submitter;
+      if (mBtn) mBtn.disabled = true;
+      const savedOk = await saveClubToStore(newClub);
+      if (mBtn) mBtn.disabled = false;
+      if (!savedOk) return;
       closeTournamentDetailsModal();
       launchGoldenConfetti();
       showToast(`“${newClub.clubName}” সফলভাবে “${t.title}”-এ নিবন্ধিত হয়েছে!`, 'success');
@@ -4412,7 +4792,7 @@
             <div class="space-y-1">
               <div class="flex flex-wrap items-center gap-2">
                 ${getTournamentStatusBadge(t.status)}
-                <span class="font-serif font-extrabold text-base text-espresso">${t.title}</span>
+                <span class="font-serif font-extrabold text-base text-espresso">${esc(t.title)}</span>
               </div>
               <p class="text-xs text-espresso/75">
                 ফরম্যাট: <strong>${t.format}</strong> • প্রাইজপুল: <strong class="text-terracotta-800">${t.totalPrize}</strong> • এন্ট্রি ফি: <strong>${t.entryFee}</strong> • স্লট: <strong>${toBn(regCount)}/${toBn(t.maxSlots)}</strong> • রেজিস্ট্রেশন: <strong>${t.regOpen !== false && t.status !== 'completed' ? 'খোলা' : 'বন্ধ'}</strong>
@@ -4434,9 +4814,43 @@
           </div>
         `;
       }).join('');
+            const featuredSelect = document.getElementById('featuredTournamentSelect');
+
+      if (featuredSelect) {
+        featuredSelect.innerHTML = '<option value="">টুর্নামেন্ট নির্বাচন করুন</option>' +
+          tournaments.map(t => `<option value="${esc(t.id)}">${esc(t.title)}</option>`).join('');
+
+        featuredSelect.value = siteConfig.featuredTournamentId || '';
+      }
     }
+      window.saveFeaturedTournament = async function() {
+  if (!isAdminUnlocked) {
+    showToast('শুধুমাত্র অ্যাডমিন এই কাজ করতে পারবেন!', 'error');
+    return;
+  }
+
+  const select = document.getElementById('featuredTournamentSelect');
+  const selectedId = select.value;
+
+  if (!selectedId) {
+    showToast('একটি টুর্নামেন্ট নির্বাচন করুন!', 'error');
+    return;
+  }
+
+  const updatedConfig = {
+    ...siteConfig,
+    featuredTournamentId: selectedId
+  };
+
+  const saved = await saveConfigToStore(updatedConfig);
+
+  if (saved) {
+    showToast('Homepage-এর চলমান টুর্নামেন্ট নির্বাচন সংরক্ষিত হয়েছে!', 'success');
+  }
+};
 
     window.openAdminTournamentEditor = function(tId) {
+    
       const box = document.getElementById('adminTournamentEditorBox');
       box.classList.remove('hidden');
 
@@ -4551,6 +4965,10 @@
     });
 
     window.adminDeleteTournament = async function(tId) {
+      if (!isAdminUnlocked) {
+  showToast('শুধুমাত্র অ্যাডমিন এই কাজ করতে পারবেন!', 'error');
+  return;
+}
       if (tournaments.length <= 1) {
         showToast('অন্তত একটি টুর্নামেন্ট তালিকাভুক্ত থাকতে হবে!', 'error');
         return;
@@ -4567,10 +4985,107 @@
       return `https://placehold.co/160x160/${bg}/F2A93B?text=${label}`;
     }
 
-    function getSortedLeaderboard(periodKey) {
-      const raw = Array.isArray(leaderboards[periodKey]) ? [...leaderboards[periodKey]] : [];
-      return raw.sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0)).slice(0, 20);
-    }
+  
+function getSortedLeaderboard(periodKey) {
+  const now = new Date();
+  const periodStart = new Date(now);
+
+  if (periodKey === 'weekly') {
+    periodStart.setDate(periodStart.getDate() - 6);
+    periodStart.setHours(0, 0, 0, 0);
+  } else if (periodKey === 'monthly') {
+    periodStart.setDate(1);
+    periodStart.setHours(0, 0, 0, 0);
+  } else {
+    periodStart.setMonth(0, 1);
+    periodStart.setHours(0, 0, 0, 0);
+  }
+
+  const approvedClubs = clubs.filter(c => c.status === 'approved');
+  const clubMap = new Map(approvedClubs.map(c => [c.id, c]));
+  const players = {};
+
+  const oldList = Array.isArray(leaderboards[periodKey])
+    ? leaderboards[periodKey]
+    : [];
+
+  const getPlayerKey = c =>
+    c.playerUid ||
+    (c.konamiId || '').trim().toUpperCase() ||
+    c.id;
+
+  fixtures
+    .filter(f => {
+      if (f.status !== 'finished') return false;
+      if (f.homeGoals == null || f.awayGoals == null) return false;
+            // তারিখ না থাকলে (পুরনো ম্যাচ) শুধু বার্ষিক তালিকায় গোনা হবে
+      if (!f.finishedAt) return periodKey === 'yearly';
+
+      const finishedDate = new Date(f.finishedAt);
+
+      return !Number.isNaN(finishedDate.getTime()) &&
+        finishedDate >= periodStart &&
+        finishedDate <= now;
+    })
+    .forEach(f => {
+      const homeClub = clubMap.get(f.homeId);
+      const awayClub = clubMap.get(f.awayId);
+
+      if (!homeClub || !awayClub) return;
+
+      const updatePlayer = (club, goalsFor, goalsAgainst) => {
+        const key = getPlayerKey(club);
+
+        if (!players[key]) {
+                   const kid = (club.konamiId || '').trim().toUpperCase();
+          const oldData =
+            (leaderboards.profiles || {})[kid] ||
+            oldList.find(p => p.konamiId && kid && p.konamiId.toUpperCase() === kid) ||
+            {};
+
+          players[key] = {
+            id: key,
+            name: club.managerName || 'Unknown Player',
+            club: club.clubName || '',
+            division: club.division || '',
+            konamiId: club.konamiId || '',
+            points: 0,
+            matches: 0,
+            wins: 0,
+            draws: 0,
+            losses: 0,
+            badge: oldData.badge || '',
+            photo: oldData.photo || ''
+          };
+        }
+
+        const p = players[key];
+
+        p.matches++;
+
+        if (goalsFor > goalsAgainst) {
+          p.wins++;
+        } else if (goalsFor < goalsAgainst) {
+          p.losses++;
+        } else {
+          p.draws++;
+        }
+
+        p.points = p.wins * 3 + p.draws;
+      };
+
+      const hg = Number(f.homeGoals);
+      const ag = Number(f.awayGoals);
+
+      updatePlayer(homeClub, hg, ag);
+      updatePlayer(awayClub, ag, hg);
+    });
+
+  return Object.values(players)
+    .sort((a, b) => b.points - a.points || b.wins - a.wins)
+    .slice(0, 20);
+}
+
 
     window.switchLeaderboardPeriod = function(periodKey) {
       currentLbPeriod = periodKey;
@@ -4633,10 +5148,11 @@
                 </div>
               ` : ''}
               <div class="relative">
-                <img
-                  src="${avatarSrc}"
+                  <img
+                  loading="lazy" decoding="async"
+                  src="${esc(avatarSrc)}"
                   onerror="this.src='${getDefaultPlayerAvatar(player.name, rankNum - 1)}'"
-                  alt="${player.name}"
+                  alt="${esc(player.name)}"
                   class="${avatarSize} rounded-full object-cover border-4 ${ringColor} shadow-xl group-hover:scale-105 transition-transform bg-parchment-50"
                 />
                 <span class="absolute -bottom-2.5 left-1/2 -translate-x-1/2 ${badgeBg} font-serif font-extrabold text-xs sm:text-sm w-7 h-7 sm:w-8 sm:h-8 rounded-full flex items-center justify-center border-2 border-espresso shadow-md">
@@ -4645,10 +5161,10 @@
               </div>
               <div class="mt-3 text-center px-1">
                 <p class="font-serif font-extrabold text-xs sm:text-base text-espresso group-hover:text-terracotta-800 line-clamp-1">
-                  ${player.name}
+                  ${esc(player.name)}
                 </p>
                 <p class="text-[10px] sm:text-xs font-bold text-espresso/65 line-clamp-1">
-                  ${player.club}
+                  ${esc(player.club)}
                 </p>
               </div>
             </div>
@@ -4661,7 +5177,7 @@
                 </span>
               </div>
               <span class="text-[10px] sm:text-[11px] font-bold text-parchment-200/85 mt-1.5">
-                ${toBn(player.wins || 0)} জয় • ${player.division}
+                ${toBn(player.wins || 0)} জয় • ${esc(player.division)}
               </span>
             </div>
           </div>
@@ -4706,19 +5222,20 @@
               <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-xl ${isTop3 ? 'bg-turmeric-400 text-espresso border-espresso' : 'bg-parchment-200 text-terracotta-900 border-terracotta-700/20'} border font-serif font-extrabold text-sm sm:text-base flex items-center justify-center shrink-0">
                 ${toBn(p.rank)}
               </div>
-              <img
-                src="${avatarSrc}"
+                <img
+                loading="lazy" decoding="async"
+                src="${esc(avatarSrc)}"
                 onerror="this.src='${getDefaultPlayerAvatar(p.name, p.rank - 1)}'"
-                alt="${p.name}"
+                alt="${esc(p.name)}"
                 class="w-11 h-11 sm:w-12 sm:h-12 rounded-full object-cover border-2 border-turmeric-500/70 shadow-xs shrink-0 bg-white"
               />
               <div class="min-w-0">
                 <div class="flex flex-wrap items-center gap-1.5">
-                  <h4 class="font-serif font-extrabold text-sm sm:text-base text-espresso truncate">${p.name}</h4>
+                  <h4 class="font-serif font-extrabold text-sm sm:text-base text-espresso truncate">${esc(p.name)}</h4>
                   ${p.badge ? `<span class="hidden sm:inline-block text-[10px] font-extrabold px-2 py-0.5 rounded-full bg-terracotta-700/12 text-terracotta-800 border border-terracotta-700/20">${p.badge}</span>` : ''}
                 </div>
                 <p class="text-xs text-espresso/75 truncate">
-                  <strong>${p.club}</strong> • <span class="text-forest-800 font-bold">${p.division}</span>
+                  <strong>${esc(p.club)}</strong> • <span class="text-forest-800 font-bold">${esc(p.division)}</span>
                 </p>
               </div>
             </div>
@@ -4755,16 +5272,16 @@
 
         <div class="text-center space-y-3 pt-2">
           <div class="relative inline-block">
-            <img src="${avatarSrc}" onerror="this.src='${getDefaultPlayerAvatar(p.name, rankNum - 1)}'" class="w-24 h-24 rounded-full object-cover border-4 border-turmeric-500 shadow-xl mx-auto bg-white" />
+            <img src="${esc(avatarSrc)}" onerror="this.src='${getDefaultPlayerAvatar(p.name, rankNum - 1)}'" class="w-24 h-24 rounded-full object-cover border-4 border-turmeric-500 shadow-xl mx-auto bg-white" />
             <span class="absolute -bottom-2 right-0 bg-terracotta-700 text-parchment-50 font-serif font-extrabold text-xs px-2.5 py-0.5 rounded-full border border-turmeric-400">
               র‍্যাঙ্ক #${toBn(rankNum)}
             </span>
           </div>
 
           <div>
-            <h3 class="font-serif font-extrabold text-2xl text-espresso">${p.name}</h3>
-            <p class="text-xs font-bold text-forest-800">${p.club} • ${p.division} বিভাগ</p>
-            ${p.konamiId ? `<p class="font-mono text-xs text-espresso/65 mt-0.5">${p.konamiId}</p>` : ''}
+            <h3 class="font-serif font-extrabold text-2xl text-espresso">${esc(p.name)}</h3>
+            <p class="text-xs font-bold text-forest-800">${esc(p.club)} • ${esc(p.division)} বিভাগ</p>
+            ${p.konamiId ? `<p class="font-mono text-xs text-espresso/65 mt-0.5">${esc(p.konamiId)}</p>` : ''}
           </div>
 
           <div class="inline-flex items-center gap-2 bg-espresso text-turmeric-400 px-5 py-2 rounded-full font-serif font-extrabold text-xl shadow">
@@ -4840,19 +5357,17 @@
               <span class="w-7 h-7 rounded-lg bg-parchment-200 font-serif font-extrabold flex items-center justify-center text-terracotta-900">
                 #${toBn(idx + 1)}
               </span>
-              <img src="${avatarSrc}" onerror="this.src='${getDefaultPlayerAvatar(p.name, idx)}'" class="w-10 h-10 rounded-full object-cover border border-turmeric-500 bg-parchment-50" />
+              <img loading="lazy" decoding="async" src="${esc(avatarSrc)}" onerror="this.src='${getDefaultPlayerAvatar(p.name, idx)}'" class="w-10 h-10 rounded-full object-cover border border-turmeric-500 bg-parchment-50" />
               <div>
-                <p class="font-serif font-extrabold text-sm text-espresso">${p.name} <span class="text-terracotta-800 font-bold">(${formatBnNumber(p.points)} ★)</span></p>
-                <p class="text-espresso/70">${p.club} • ${p.division} • ${toBn(p.wins || 0)} জয় / ${toBn(p.matches || 0)} ম্যাচ</p>
+                <p class="font-serif font-extrabold text-sm text-espresso">${esc(p.name)} <span class="text-terracotta-800 font-bold">(${formatBnNumber(p.points)} ★)</span></p>
+                <p class="text-espresso/70">${esc(p.club)} • ${esc(p.division)} • ${toBn(p.wins || 0)} জয় / ${toBn(p.matches || 0)} ম্যাচ</p>
               </div>
             </div>
             <div class="flex items-center gap-1.5">
               <button type="button" onclick="openAdminLbPlayerEditor('${p.id}')" class="px-3 py-1.5 bg-forest-700 hover:bg-forest-800 text-parchment-50 font-bold rounded-full">
                 <i class="fa-solid fa-camera mr-1"></i> এডিট / ছবি
               </button>
-              <button type="button" onclick="adminDeleteLbPlayer('${p.id}')" class="px-2.5 py-1.5 bg-red-100 hover:bg-red-600 hover:text-white text-red-700 font-bold rounded-full">
-                মুছুন
-              </button>
+               
             </div>
           </div>
         `;
@@ -4881,10 +5396,10 @@
         document.getElementById('editLbLosses').value = 3;
         document.getElementById('editLbAvatarPreview').src = getDefaultPlayerAvatar('NEW', 0);
       } else {
-        const list = leaderboards[adminLbPeriod] || [];
+        const list = getSortedLeaderboard(adminLbPeriod);
         const p = list.find(item => item.id === playerId);
         if (!p) return;
-        document.getElementById('admLbEditorTitle').textContent = `প্লেয়ার এডিট: ${p.name}`;
+       document.getElementById('admLbEditorTitle').textContent = `প্লেয়ার এডিট: ${p.name} (শুধু ছবি ও ব্যাজ বদলানো যাবে)`;
         document.getElementById('editLbPlayerId').value = p.id;
         document.getElementById('editLbName').value = p.name;
         document.getElementById('editLbClub').value = p.club;
@@ -4899,7 +5414,9 @@
         tempAdminLbPhoto = p.photo || '';
         document.getElementById('editLbAvatarPreview').src = p.photo || getDefaultPlayerAvatar(p.name, 0);
       }
-
+      ['Name','Club','Division','KonamiId','Points','Matches','Wins','Draws','Losses'].forEach(k => {
+        document.getElementById(`editLb${k}`).disabled = true;
+      });
       box.classList.remove('hidden');
       box.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
     };
@@ -4924,46 +5441,40 @@
     });
 
     document.getElementById('adminLbPlayerForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const existingId = document.getElementById('editLbPlayerId').value;
-      const list = Array.isArray(leaderboards[adminLbPeriod]) ? [...leaderboards[adminLbPeriod]] : [];
+  e.preventDefault();
 
-      const playerObj = {
-        id: existingId || ('lb_' + adminLbPeriod + '_' + Date.now()),
-        name: document.getElementById('editLbName').value.trim(),
-        club: document.getElementById('editLbClub').value.trim(),
-        division: document.getElementById('editLbDivision').value,
-        konamiId: document.getElementById('editLbKonamiId').value.trim().toUpperCase(),
-        points: parseInt(document.getElementById('editLbPoints').value, 10) || 0,
-        badge: document.getElementById('editLbBadge').value.trim(),
-        matches: parseInt(document.getElementById('editLbMatches').value, 10) || 0,
-        wins: parseInt(document.getElementById('editLbWins').value, 10) || 0,
-        draws: parseInt(document.getElementById('editLbDraws').value, 10) || 0,
-        losses: parseInt(document.getElementById('editLbLosses').value, 10) || 0,
-        photo: tempAdminLbPhoto !== null ? tempAdminLbPhoto : ''
-      };
+  const playerId = document.getElementById('editLbPlayerId').value;
+  const konamiId = document.getElementById('editLbKonamiId').value.trim().toUpperCase();
 
-      const idx = list.findIndex(item => item.id === playerObj.id);
-      if (idx >= 0) {
-        list[idx] = playerObj;
-      } else {
-        list.push(playerObj);
-      }
+  if (!konamiId) {
+    showToast('প্লেয়ারের Konami ID প্রয়োজন!', 'error');
+    return;
+  }
 
-      list.sort((a, b) => (Number(b.points) || 0) - (Number(a.points) || 0));
-      const updated = { ...leaderboards, [adminLbPeriod]: list.slice(0, 20) };
-      await saveLeaderboardsToStore(updated);
+  const profile = {
+    badge: document.getElementById('editLbBadge').value.trim(),
+    photo: tempAdminLbPhoto !== null ? tempAdminLbPhoto : ''
+  };
 
-      closeAdminLbPlayerEditor();
-      showToast(`“${playerObj.name}” লিডারবোর্ডে সফলভাবে আপডেট হয়েছে!`, 'success');
-    });
+  const updated = {
+    ...leaderboards,
+    profiles: { ...(leaderboards.profiles || {}), [konamiId]: profile }
+  };
 
-    window.adminDeleteLbPlayer = async function(playerId) {
-      const list = (leaderboards[adminLbPeriod] || []).filter(item => item.id !== playerId);
-      const updated = { ...leaderboards, [adminLbPeriod]: list };
-      await saveLeaderboardsToStore(updated);
-      showToast('প্লেয়ারটি লিডারবোর্ড থেকে সরানো হয়েছে।', 'info');
-    };
+  await saveLeaderboardsToStore(updated);
+
+  closeAdminLbPlayerEditor();
+  renderAdminLbList();
+
+  showToast('প্লেয়ারের ছবি ও ব্যাজ সেভ হয়েছে!', 'success');
+});
+
+window.adminDeleteLbPlayer = async function(playerId) {
+  const list = (leaderboards[adminLbPeriod] || []).filter(item => item.id !== playerId);
+  const updated = { ...leaderboards, [adminLbPeriod]: list };
+  await saveLeaderboardsToStore(updated);
+  showToast('প্লেয়ারটি লিডারবোর্ড থেকে সরানো হয়েছে।', 'info');
+};
 
     // ==================== PAGE VIEW SWITCHER ====================
     window.switchAppPage = function(pageName) {
@@ -5024,6 +5535,13 @@
       document.getElementById('uiNavTitle').textContent = siteConfig.navTitle;
       document.getElementById('uiNavSubtitle').textContent = siteConfig.navSubtitle;
       document.getElementById('uiSeasonBadge').textContent = siteConfig.seasonBadge;
+      const featuredTournament = tournaments.find(
+  t => t.id === siteConfig.featuredTournamentId
+);
+
+if (featuredTournament) {
+  document.getElementById('uiSeasonBadge').textContent = featuredTournament.title;
+}
       document.getElementById('uiHeroLine1').textContent = siteConfig.heroLine1;
       document.getElementById('uiHeroLine2').textContent = siteConfig.heroLine2;
       document.getElementById('uiHeroLine3').textContent = siteConfig.heroLine3;
@@ -5162,6 +5680,21 @@
       floatingNoticeIdx = (floatingNoticeIdx + dir + notices.length) % notices.length;
       renderFloatingHomepageNotice();
     };
+    // AUTO NOTICE SLIDESHOW
+setInterval(() => {
+  const box = document.getElementById('floatingHomepageNoticeCard');
+
+  if (!box || !notices.length) return;
+
+  // Mouse notice-এর উপর থাকলে slideshow থামবে
+  if (box.matches(':hover')) return;
+
+  // Notice details modal খোলা থাকলে slideshow থামবে
+  const modal = document.getElementById('noticeDetailModal');
+  if (modal && !modal.classList.contains('hidden')) return;
+
+  window.cycleFloatingNotice(1);
+}, 5000);
 
     function renderFloatingHomepageNotice() {
       const box = document.getElementById('floatingHomepageNoticeCard');
@@ -5185,22 +5718,22 @@
             <div class="min-w-0 flex-1">
               <div class="flex flex-wrap items-center gap-2 mb-0.5">
                 <span class="text-[10.5px] font-extrabold uppercase px-2.5 py-0.5 rounded-full bg-terracotta-700 text-parchment-50">
-                  ${n.category}
+                  ${esc(n.category)}
                 </span>
                 <span class="text-[11px] font-bold text-forest-800">
-                  • ${n.createdAt} (${toBn(floatingNoticeIdx + 1)}/${toBn(notices.length)})
+                  • ${esc(n.createdAt)} (${toBn(floatingNoticeIdx + 1)}/${toBn(notices.length)})
                 </span>
               </div>
               <h3 onclick="openNoticeDetailModal('${n.id}')" class="font-serif font-extrabold text-base sm:text-lg text-espresso hover:text-terracotta-800 cursor-pointer truncate">
-                ${n.title}
+                ${esc(n.title)}
               </h3>
-              <p class="text-xs text-espresso/80 line-clamp-1 mt-0.5">${n.body}</p>
+              <p class="text-xs text-espresso/80 line-clamp-1 mt-0.5">${esc(n.body)}</p>
             </div>
           </div>
 
           <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
             ${n.photo ? `
-              <img onclick="openNoticeDetailModal('${n.id}')" src="${n.photo}" alt="নোটিশ ছবি" class="w-12 h-11 object-cover rounded-xl border border-turmeric-500 cursor-pointer shadow-xs" />
+              <img onclick="openNoticeDetailModal('${esc(n.id)}')" src="${esc(n.photo)}" alt="নোটিশ ছবি" class="w-18 h-14 scale-125 -translate-x-2 object-cover rounded-xl border border-turmeric-500 cursor-pointer shadow-xs" />
             ` : ''}
 
             <div class="flex items-center gap-1 bg-parchment-200/80 p-1 rounded-full border border-terracotta-700/15">
@@ -5244,10 +5777,10 @@
           <div class="flex flex-wrap items-center justify-between gap-2 mb-2.5">
             <div class="flex flex-wrap items-center gap-2">
               <span class="text-xs font-extrabold px-3 py-1 rounded-full bg-terracotta-700 text-parchment-50">
-                ${n.category}
+                ${esc(n.category)}
               </span>
               <span class="text-xs font-bold text-forest-800">
-                <i class="fa-regular fa-calendar mr-1"></i>${n.createdAt} • ${n.author}
+                <i class="fa-regular fa-calendar mr-1"></i>${esc(n.createdAt)} • ${esc(n.author)}
               </span>
             </div>
             ${isAdminUnlocked ? `
@@ -5257,12 +5790,12 @@
             ` : ''}
           </div>
 
-          <h3 class="font-serif font-extrabold text-xl text-espresso">${n.title}</h3>
-          <p class="text-sm text-espresso/85 mt-2 leading-relaxed whitespace-pre-line">${n.body}</p>
+          <h3 class="font-serif font-extrabold text-xl text-espresso">${esc(n.title)}</h3>
+          <p class="text-sm text-espresso/85 mt-2 leading-relaxed whitespace-pre-line">${esc(n.body)}</p>
 
           ${n.photo ? `
             <div class="mt-4">
-              <img src="${n.photo}" alt="${n.title}" onclick="openNoticeDetailModal('${n.id}')" class="w-full max-h-72 object-cover rounded-2xl border-2 border-turmeric-500/40 cursor-pointer shadow-sm" />
+              <img src="${esc(n.photo)}" alt="${esc(n.title)}" onclick="openNoticeDetailModal('${n.id}')" class="block mx-auto max-w-full max-h-[450px] w-auto h-auto object-contain bg-espresso/5 rounded-2xl border-2 border-turmeric-500/40 cursor-pointer shadow-sm" />
             </div>
           ` : ''}
         </article>
@@ -5270,6 +5803,10 @@
     }
 
     window.adminDeleteNotice = async function(noticeId) {
+      if (!isAdminUnlocked) {
+  showToast('শুধুমাত্র অ্যাডমিন এই কাজ করতে পারবেন!', 'error');
+  return;
+}
       await deleteNoticeFromStore(noticeId);
       showToast('নোটিশটি মুছে ফেলা হয়েছে।', 'info');
     };
@@ -5285,11 +5822,11 @@
           <i class="fa-solid fa-xmark"></i>
         </button>
         <div class="space-y-3">
-          <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-terracotta-700 text-parchment-50">${n.category}</span>
-          <h3 class="font-serif font-extrabold text-2xl text-espresso pr-6">${n.title}</h3>
-          <p class="text-xs font-bold text-forest-800">${n.createdAt} • প্রকাশক: ${n.author}</p>
-          ${n.photo ? `<img src="${n.photo}" alt="${n.title}" class="w-full max-h-72 object-cover rounded-2xl border border-turmeric-500/40" />` : ''}
-          <p class="text-sm text-espresso/90 leading-relaxed whitespace-pre-line pt-1">${n.body}</p>
+          <span class="inline-block text-xs font-extrabold px-3 py-1 rounded-full bg-terracotta-700 text-parchment-50">${esc(n.category)}</span>
+          <h3 class="font-serif font-extrabold text-2xl text-espresso pr-6">${esc(n.title)}</h3>
+          <p class="text-xs font-bold text-forest-800">${esc(n.createdAt)} • প্রকাশক: ${esc(n.author)}</p>
+          ${n.photo ? `<div class="flex justify-center"><img src="${esc(n.photo)}" alt="${esc(n.title)}" class="max-w-full max-h-[70vh] w-auto h-auto object-contain rounded-2xl border border-turmeric-500/40" /></div>` : ''}
+          <p class="text-sm text-espresso/90 leading-relaxed whitespace-pre-line pt-1">${esc(n.body)}</p>
         </div>
       `;
       modal.classList.remove('hidden');
@@ -5342,24 +5879,23 @@
       showToast('নতুন কমিউনিটি পোল প্রকাশিত হয়েছে!', 'success');
     });
 
-    window.castVoteOnPoll = async function(pollId, optionId) {
-      if (userVotedPolls[pollId]) {
-        showToast('আপনি ইতিমধ্যে এই পোলে ভোট দিয়েছেন!', 'info');
-        return;
-      }
-      const targetPoll = polls.find(p => p.id === pollId);
-      if (!targetPoll) return;
-
-      targetPoll.options = targetPoll.options.map(opt =>
-        opt.id === optionId ? { ...opt, votes: (opt.votes || 0) + 1 } : opt
-      );
-
-      userVotedPolls[pollId] = optionId;
-      localStorage.setItem('bec_user_voted_polls', JSON.stringify(userVotedPolls));
-
-      await savePollToStore(targetPoll);
-      showToast('আপনার মূল্যবান ভোট গৃহীত হয়েছে!', 'success');
-    };
+   window.castVoteOnPoll = async function(pollId, optionId) {
+  if (!auth?.currentUser) return showToast('ভোট দিতে আগে login করুন', 'error');
+  if (userVotedPolls[pollId]) return showToast('আপনি ইতিমধ্যে এই পোলে ভোট দিয়েছেন!', 'info');
+  const poll = polls.find(p => p.id === pollId);
+  if (!poll) return;
+  const options = poll.options.map(o => o.id === optionId ? { ...o, votes: (o.votes || 0) + 1 } : o);
+  try {
+    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'polls', pollId), { options });
+    userVotedPolls[pollId] = optionId;
+    localStorage.setItem('bec_user_voted_polls', JSON.stringify(userVotedPolls));
+    poll.options = options;
+    renderPollsEverywhere();
+    showToast('আপনার মূল্যবান ভোট গৃহীত হয়েছে!', 'success');
+  } catch (err) {
+    showToast('ভোট জমা হয়নি', 'error');
+  }
+};
 
     window.pinPollToHome = async function(pollId) {
       if (!isAdminUnlocked) {
@@ -5377,6 +5913,10 @@
     };
 
     window.adminDeletePoll = async function(pollId) {
+      if (!isAdminUnlocked) {
+  showToast('শুধুমাত্র অ্যাডমিন এই কাজ করতে পারবেন!', 'error');
+  return;
+}
       await deletePollFromStore(pollId);
       showToast('পোলটি মুছে ফেলা হয়েছে।', 'info');
     };
@@ -5405,7 +5945,7 @@
         </div>
 
         <h3 class="font-serif font-extrabold text-sm sm:text-base text-espresso mb-2.5 leading-snug">
-          ${featured.question}
+          ${esc(featured.question)}
         </h3>
 
         <div class="space-y-1.5">
@@ -5421,7 +5961,7 @@
                 <div class="absolute inset-y-0 left-0 bg-forest-700/15 transition-all duration-500" style="width: ${votedOptId ? pct : 0}%"></div>
                 <div class="relative z-10 flex items-center justify-between gap-2">
                   <span class="truncate text-espresso">
-                    ${isChosen ? '<i class="fa-solid fa-circle-check text-forest-700 mr-1"></i>' : ''}${opt.text}
+                    ${isChosen ? '<i class="fa-solid fa-circle-check text-forest-700 mr-1"></i>' : ''}${esc(opt.text)}
                   </span>
                   <span class="font-serif font-extrabold text-forest-800 shrink-0">
                     ${votedOptId ? `${toBn(pct)}%` : 'ভোট দিন'}
@@ -5438,6 +5978,29 @@
         </div>
       `;
     }
+    window.sharePoll = async function(pollId) {
+  const shareUrl = new URL(window.location.href);
+  shareUrl.searchParams.set('poll', pollId);
+
+  const shareData = {
+    title: 'পোল শেয়ার করুন',
+    text: 'এই পোলটিতে আপনার মতামত দিন!',
+    url: shareUrl.toString()
+  };
+
+  try {
+    if (navigator.share) {
+      await navigator.share(shareData);
+    } else {
+      await navigator.clipboard.writeText(shareUrl.toString());
+      showToast('পোলের লিংক কপি হয়েছে!', 'success');
+    }
+  } catch (err) {
+    if (err.name !== 'AbortError') {
+      showToast('লিংক শেয়ার করা যায়নি!', 'error');
+    }
+  }
+};
 
     function renderPollsEverywhere() {
       const countLbl = document.getElementById('totalPollsCountLabel');
@@ -5453,11 +6016,11 @@
         const votedOptId = userVotedPolls[p.id];
 
         return `
-          <div class="bg-parchment-50 border-2 ${p.featuredOnHome ? 'border-forest-700/45' : 'border-terracotta-700/20'} rounded-3xl p-5 sm:p-6 shadow-md space-y-3.5">
+          <div id="poll-${p.id}" class="bg-parchment-50 border-2 ${p.featuredOnHome ? 'border-forest-700/45' : 'border-terracotta-700/20'} rounded-3xl p-5 sm:p-6 shadow-md space-y-3.5">
             <div class="flex flex-wrap items-center justify-between gap-2">
               <div class="flex items-center gap-2">
                 ${p.featuredOnHome ? `<span class="text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-forest-700 text-parchment-50">★ হোমপেজে পিন করা</span>` : ''}
-                <span class="text-xs font-bold text-espresso/65">${p.createdAt}</span>
+                <span class="text-xs font-bold text-espresso/65">${esc(p.createdAt)}</span>
               </div>
               <div class="flex items-center gap-2">
                 ${isAdminUnlocked && !p.featuredOnHome ? `<button onclick="pinPollToHome('${p.id}')" class="text-xs font-bold text-forest-800 bg-[#E3F1E1] px-3 py-1 rounded-full hover:bg-forest-700 hover:text-white transition-colors">হোমপেজে পিন করুন</button>` : ''}
@@ -5465,7 +6028,7 @@
               </div>
             </div>
 
-            <h3 class="font-serif font-extrabold text-xl text-espresso">${p.question}</h3>
+            <h3 class="font-serif font-extrabold text-xl text-espresso">${esc(p.question)}</h3>
 
             <div class="space-y-2">
               ${p.options.map(opt => {
@@ -5480,7 +6043,7 @@
                     <div class="absolute inset-y-0 left-0 bg-forest-700/15 transition-all duration-500" style="width: ${pct}%"></div>
                     <div class="relative z-10 flex items-center justify-between gap-2">
                       <span class="text-espresso">
-                        ${isChosen ? '<i class="fa-solid fa-circle-check text-forest-700 mr-1.5"></i>' : ''}${opt.text}
+                        ${isChosen ? '<i class="fa-solid fa-circle-check text-forest-700 mr-1.5"></i>' : ''}${esc(opt.text)}
                       </span>
                       <span class="font-serif font-extrabold text-forest-800">
                         ${toBn(pct)}% (${toBn(opt.votes || 0)} ভোট)
@@ -5495,6 +6058,16 @@
               <span>সর্বমোট অংশগ্রহণকারী: ${toBn(totalVotes)} জন</span>
               <span>${votedOptId ? 'আপনার ভোট রেকর্ড করা হয়েছে ✓' : 'ভোট দিতে পছন্দের অপশনে ক্লিক করুন'}</span>
             </div>
+            <div class="flex justify-end pt-2">
+  <button
+    type="button"
+    onclick="sharePoll('${p.id}')"
+    class="inline-flex items-center gap-2 px-4 py-2 rounded-full bg-forest-700 text-white text-xs font-extrabold hover:bg-forest-800 transition-all shadow-sm"
+  >
+    <i class="fa-solid fa-share-nodes"></i>
+    এই পোলটি শেয়ার করুন
+  </button>
+</div>
           </div>
         `;
       }).join('');
@@ -5523,11 +6096,11 @@
               <div>
                 <div class="flex items-start justify-between gap-2 mb-3">
                   <div class="w-12 h-12 rounded-2xl flex items-center justify-center text-parchment-50 font-serif font-extrabold text-xl shadow" style="background-color: ${club.crestColor || '#2D5A27'}">
-                    ${club.clubName.charAt(0)}
+                    ${esc(club.clubName.charAt(0))}
                   </div>
                   <div class="text-right">
                     <span class="inline-block text-[11px] font-extrabold px-2.5 py-0.5 rounded-full bg-terracotta-700/12 text-terracotta-800 border border-terracotta-700/20">
-                      ${club.division}
+                      ${esc(club.division)}
                     </span>
                     <span class="block text-[11px] font-bold text-forest-700 mt-1">
                       স্ট্রেংথ: ${toBn(club.strength)}
@@ -5535,13 +6108,13 @@
                   </div>
                 </div>
 
-                <h3 class="font-serif font-extrabold text-lg text-espresso leading-snug line-clamp-1">${club.clubName}</h3>
-                <p class="text-xs text-espresso/70 mt-0.5">ম্যানেজার: <strong class="text-espresso">${club.managerName}</strong></p>
-                ${tourney ? `<span class="inline-block mt-1.5 text-[10px] font-extrabold text-forest-900 bg-[#E3F1E1] px-2 py-0.5 rounded-md truncate max-w-full">${tourney.title}</span>` : ''}
+                <h3 class="font-serif font-extrabold text-lg text-espresso leading-snug line-clamp-1">${esc(club.clubName)}</h3>
+                <p class="text-xs text-espresso/70 mt-0.5">ম্যানেজার: <strong class="text-espresso">${esc(club.managerName)}</strong></p>
+                ${tourney ? `<span class="inline-block mt-1.5 text-[10px] font-extrabold text-forest-900 bg-[#E3F1E1] px-2 py-0.5 rounded-md truncate max-w-full">${esc(tourney.title)}</span>` : ''}
 
                 <div class="mt-3 pt-3 border-t border-terracotta-700/12 text-xs space-y-1">
-                  <p class="font-bold text-terracotta-800 truncate"><i class="fa-solid fa-chess-board mr-1"></i>${club.playstyle}</p>
-                  <p class="text-[11px] text-espresso/75 truncate"><i class="fa-solid fa-star text-turmeric-600 mr-1"></i>${keyStars || '১১ জনের পূর্ণাঙ্গ একাদশ'}</p>
+                  <p class="font-bold text-terracotta-800 truncate"><i class="fa-solid fa-chess-board mr-1"></i>${esc(club.playstyle)}</p>
+                  <p class="text-[11px] text-espresso/75 truncate"><i class="fa-solid fa-star text-turmeric-600 mr-1"></i>${esc(keyStars) || '১১ জনের পূর্ণাঙ্গ একাদশ'}</p>
                 </div>
               </div>
 
@@ -5579,18 +6152,18 @@
 
           <div class="flex items-center gap-4">
             <div class="w-16 h-16 rounded-2xl flex items-center justify-center text-parchment-50 font-serif font-extrabold text-3xl shadow-lg" style="background-color:${club.crestColor || '#2D5A27'}">
-              ${club.clubName.charAt(0)}
+              ${esc(club.clubName.charAt(0))}
             </div>
             <div>
-              <span class="text-xs font-extrabold px-3 py-0.5 rounded-full bg-[#E3F1E1] text-forest-800 border border-forest-700/25">✓ ভেরিফায়েড ক্লাব • ${club.division}</span>
-              <h3 class="font-serif font-extrabold text-2xl text-espresso mt-1">${club.clubName}</h3>
-              <p class="text-xs text-espresso/75">ম্যানেজার: <strong>${club.managerName}</strong> • Konami ID: <span class="font-mono font-bold text-terracotta-800">${club.konamiId}</span></p>
-              ${tourney ? `<p class="text-[11px] font-extrabold text-forest-800 mt-0.5"><i class="fa-solid fa-trophy text-turmeric-600 mr-1"></i>${tourney.title}</p>` : ''}
+              <span class="text-xs font-extrabold px-3 py-0.5 rounded-full bg-[#E3F1E1] text-forest-800 border border-forest-700/25">✓ ভেরিফায়েড ক্লাব • ${esc(club.division)}</span>
+              <h3 class="font-serif font-extrabold text-2xl text-espresso mt-1">${esc(club.clubName)}</h3>
+              <p class="text-xs text-espresso/75">ম্যানেজার: <strong>${esc(club.managerName)}</strong> • Konami ID: <span class="font-mono font-bold text-terracotta-800">${esc(club.konamiId)}</span></p>
+              ${tourney ? `<p class="text-[11px] font-extrabold text-forest-800 mt-0.5"><i class="fa-solid fa-trophy text-turmeric-600 mr-1"></i>${esc(tourney.title)}</p>` : ''}
             </div>
           </div>
 
           <p class="text-xs sm:text-sm text-espresso/85 bg-parchment-100 p-3.5 rounded-2xl border border-terracotta-700/15">
-            ${club.bio || 'অফিশিয়াল টুর্নামেন্ট স্কোয়াড।'}
+            ${esc(club.bio || 'অফিশিয়াল টুর্নামেন্ট স্কোয়াড।')}
           </p>
 
           <div class="grid grid-cols-3 gap-2.5 text-center text-xs">
@@ -5600,11 +6173,11 @@
             </div>
             <div class="bg-white p-2.5 rounded-xl border border-terracotta-700/15">
               <span class="text-espresso/65 block">ফর্মেশন</span>
-              <strong class="text-terracotta-800">${club.playstyle.split(' ')[0]}</strong>
+              <strong class="text-terracotta-800">${esc(club.playstyle.split(' ')[0])}</strong>
             </div>
             <div class="bg-white p-2.5 rounded-xl border border-terracotta-700/15">
               <span class="text-espresso/65 block">ম্যাচ / জয়</span>
-              <strong class="font-serif text-lg text-espresso">${toBn(club.mp || 0)} / ${toBn(club.w || 0)}</strong>
+             <strong class="font-serif text-lg text-espresso">${toBn(clubStats(club).mp)} / ${toBn(clubStats(club).w)}</strong>
             </div>
           </div>
 
@@ -5616,7 +6189,7 @@
               ${positions.map(([code, bnLabel]) => `
                 <div class="bg-white px-3 py-2 rounded-xl border border-terracotta-700/15">
                   <span class="text-[10px] font-extrabold text-forest-700 block">${code} • ${bnLabel}</span>
-                  <span class="font-bold text-espresso">${xi[code] || 'নির্ধারিত নয়'}</span>
+                  <span class="font-bold text-espresso">${esc(xi[code] || 'নির্ধারিত নয়')}</span>
                 </div>
               `).join('')}
             </div>
@@ -5625,7 +6198,7 @@
           ${club.squadScreenshot ? `
             <div>
               <p class="text-xs font-bold text-espresso mb-1.5">ভেরিফায়েড স্কোয়াড স্ক্রিনশট:</p>
-              <img src="${club.squadScreenshot}" alt="Squad Screenshot" class="w-full max-h-56 object-contain rounded-2xl border border-terracotta-700/20 bg-espresso/5" />
+              <img src="${esc(club.squadScreenshot)}" alt="Squad Screenshot" class="w-full max-h-56 object-contain rounded-2xl border border-terracotta-700/20 bg-espresso/5" />
             </div>
           ` : ''}
         </div>
@@ -5650,6 +6223,33 @@
     };
 
     // ==================== STANDINGS, FIXTURES & RULEBOOK ====================
+    function computeStatsFromFixtures() {
+  const stats = {};
+  const get = id => (stats[id] ||= { mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0 });
+
+  fixtures
+    .filter(f => f.status === 'finished' && f.homeGoals != null && f.awayGoals != null)
+    .forEach(f => {
+      const h = get(f.homeId), a = get(f.awayId);
+      const hg = Number(f.homeGoals) || 0, ag = Number(f.awayGoals) || 0;
+      h.mp++; a.mp++;
+      h.gf += hg; h.ga += ag;
+      a.gf += ag; a.ga += hg;
+      if (hg > ag) { h.w++; a.l++; }
+      else if (ag > hg) { a.w++; h.l++; }
+      else { h.d++; a.d++; }
+    });
+
+  return stats;
+}
+function clubStats(c) {
+  return computeStatsFromFixtures()[c.id] || { mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0 };
+}
+function fixtureTournamentId(fx) {
+  if (fx.tournamentId) return fx.tournamentId;
+  const home = clubs.find(c => c.id === fx.homeId);
+  return (home && home.tournamentId) || 'tourney_s4_grand';
+}
     function renderStandings() {
       const tbody = document.getElementById('standingsTableBody');
       if (!tbody) return;
@@ -5668,6 +6268,10 @@
         return c.tournamentId === selectedStandingsTournamentId || (!c.tournamentId && selectedStandingsTournamentId === 'tourney_s4_grand');
       });
 
+      const live = computeStatsFromFixtures();
+const zero = { mp: 0, w: 0, d: 0, l: 0, gf: 0, ga: 0 };
+const rows = approved.map(c => ({ ...c, ...(live[c.id] || zero) }));
+
       if (approved.length === 0) {
         tbody.innerHTML = `
           <tr>
@@ -5679,14 +6283,14 @@
         return;
       }
 
-      const sorted = [...approved].sort((a, b) => {
-        const ptsA = (a.w || 0) * 3 + (a.d || 0);
-        const ptsB = (b.w || 0) * 3 + (b.d || 0);
-        if (ptsB !== ptsA) return ptsB - ptsA;
-        const gdA = (a.gf || 0) - (a.ga || 0);
-        const gdB = (b.gf || 0) - (b.ga || 0);
-        return gdB - gdA;
-      });
+    const sorted = [...rows].sort((a, b) => {
+  const ptsA = a.w * 3 + a.d, ptsB = b.w * 3 + b.d;
+  if (ptsB !== ptsA) return ptsB - ptsA;
+  const gdA = a.gf - a.ga, gdB = b.gf - b.ga;
+  if (gdB !== gdA) return gdB - gdA;
+  if (b.gf !== a.gf) return b.gf - a.gf;
+  return String(a.clubName).localeCompare(String(b.clubName), 'bn');
+});
 
       tbody.innerHTML = sorted.map((c, idx) => {
         const pts = (c.w || 0) * 3 + (c.d || 0);
@@ -5700,10 +6304,10 @@
               </span>
             </td>
             <td class="py-3 px-4">
-              <div class="font-serif font-bold text-espresso">${c.clubName}</div>
-              <div class="text-xs text-espresso/65">${c.managerName}</div>
+              <div class="font-serif font-bold text-espresso">${esc(c.clubName)}</div>
+              <div class="text-xs text-espresso/65">${esc(c.managerName)}</div>
             </td>
-            <td class="py-3 px-3 text-center text-xs font-bold">${c.division}</td>
+            <td class="py-3 px-3 text-center text-xs font-bold">${esc(c.division)}</td>
             <td class="py-3 px-3 text-center font-bold">${toBn(c.mp || 0)}</td>
             <td class="py-3 px-3 text-center font-bold text-forest-700">${toBn(c.w || 0)}</td>
             <td class="py-3 px-3 text-center font-bold">${toBn(c.d || 0)}</td>
@@ -5717,7 +6321,12 @@
 
     function renderFixtures() {
       const box = document.getElementById('fixturesList');
-      box.innerHTML = fixtures.map(fx => {
+      const visible = fixtures.filter(fx => !selectedStandingsTournamentId || fixtureTournamentId(fx) === selectedStandingsTournamentId);
+if (!visible.length) {
+  box.innerHTML = `<p class="col-span-full text-center text-sm font-bold text-espresso/70 py-8">এই টুর্নামেন্টে এখনো কোনো ম্যাচ নেই।</p>`;
+  return;
+}
+box.innerHTML = visible.map(fx => {
         const home = clubs.find(c => c.id === fx.homeId) || { clubName: 'হোম ক্লাব', division: '—' };
         const away = clubs.find(c => c.id === fx.awayId) || { clubName: 'অ্যাওয়ে ক্লাব', division: '—' };
         const isFinished = fx.status === 'finished';
@@ -5725,16 +6334,16 @@
         return `
           <div class="bg-parchment-50 border-2 border-terracotta-700/20 rounded-3xl p-5 shadow-md space-y-3">
             <div class="flex items-center justify-between text-xs font-extrabold">
-              <span class="text-terracotta-800">${fx.round}</span>
+              <span class="text-terracotta-800">${esc(fx.round)}</span>
               <span class="px-2.5 py-0.5 rounded-full ${isFinished ? 'bg-espresso text-turmeric-400' : 'bg-[#E3F1E1] text-forest-800'}">
-                ${isFinished ? '✓ সম্পন্ন' : fx.time}
+                ${isFinished ? '✓ সম্পন্ন' : esc(fx.time)}
               </span>
             </div>
 
             <div class="flex items-center justify-between gap-3 py-2">
               <div class="flex-1 text-left">
-                <p class="font-serif font-extrabold text-base sm:text-lg text-espresso leading-tight">${home.clubName}</p>
-                <span class="text-[11px] text-espresso/65">${home.division}</span>
+                <p class="font-serif font-extrabold text-base sm:text-lg text-espresso leading-tight">${esc(home.clubName)}</p>
+                <span class="text-[11px] text-espresso/65">${esc(home.division)}</span>
               </div>
 
               <div class="px-4 py-2 rounded-2xl bg-espresso text-turmeric-400 font-serif font-extrabold text-lg shadow">
@@ -5742,8 +6351,8 @@
               </div>
 
               <div class="flex-1 text-right">
-                <p class="font-serif font-extrabold text-base sm:text-lg text-espresso leading-tight">${away.clubName}</p>
-                <span class="text-[11px] text-espresso/65">${away.division}</span>
+                <p class="font-serif font-extrabold text-base sm:text-lg text-espresso leading-tight">${esc(away.clubName)}</p>
+                <span class="text-[11px] text-espresso/65">${esc(away.division)}</span>
               </div>
             </div>
 
@@ -5768,7 +6377,7 @@
             <div class="w-10 h-10 rounded-xl bg-terracotta-700 text-turmeric-400 flex items-center justify-center text-lg">
               <i class="fa-solid ${rule.icon || 'fa-scroll'}"></i>
             </div>
-            <h3 class="font-serif font-extrabold text-lg text-espresso">${rule.title}</h3>
+            <h3 class="font-serif font-extrabold text-lg text-espresso">${esc(rule.title)}</h3>
           </div>
           <ul class="space-y-2 text-xs sm:text-sm text-espresso/85 list-disc pl-5">
             ${(rule.items || []).map(item => `<li>${item}</li>`).join('')}
@@ -5833,6 +6442,17 @@
         return;
       }
 
+            const reg = validateRegistration({
+        tournamentId: targetTourney ? targetTourney.id : 'tourney_s4_grand',
+        konamiId: document.getElementById('regKonamiId').value,
+        clubName: document.getElementById('regClubName').value,
+        whatsapp: document.getElementById('regWhatsapp').value,
+        trxId: document.getElementById('regTrxId').value
+      });
+      if (!reg.ok) {
+        showToast(reg.error, 'error');
+        return;
+      }
       const xiObj = {};
       document.querySelectorAll('.xi-input').forEach(inp => {
         xiObj[inp.dataset.pos] = inp.value.trim();
@@ -5849,8 +6469,8 @@
         division: document.getElementById('regDivision').value,
         strength,
         playstyle: document.getElementById('regPlaystyle').value,
-        whatsapp: document.getElementById('regWhatsapp').value.trim(),
-        trxId: (document.getElementById('regTrxId').value.trim() || 'FREE-ENTRY').toUpperCase(),
+               whatsapp: reg.whatsapp,
+        trxId: reg.trxId || 'FREE-ENTRY',
         extraAnswer: extraAns,
         squadScreenshot: tempRegScreenshot,
         status: 'pending',
@@ -5860,9 +6480,13 @@
         startingXI: xiObj
       };
 
-      await saveClubToStore(newClub);
+            const regBtn = document.getElementById('regSubmitBtn');
+      if (regBtn) regBtn.disabled = true;
+      const savedOk = await saveClubToStore(newClub);
+      if (regBtn) regBtn.disabled = false;
+      if (!savedOk) return;
       if (currentPlayerProfile) renderPlayerDashboardPage();
-      document.getElementById('passRegCode').textContent = `#BEC-${String(Date.now()).slice(-4)}`;
+      document.getElementById('passRegCode').textContent = 'PENDING';
       document.getElementById('passStatusBadge').innerHTML = `<i class="fa-solid fa-circle-check text-turmeric-400"></i> নিবন্ধন জমা হয়েছে (অ্যাডমিন রিভিউ চলছে)`;
       launchGoldenConfetti();
       showToast(`“${newClub.clubName}” (${targetTourney?.title || ''})-এর নিবন্ধন জমা হয়েছে!`, 'success');
@@ -5890,26 +6514,87 @@
       modal.classList.remove('flex');
     };
 
-    document.getElementById('matchProofForm').addEventListener('submit', async e => {
-      e.preventDefault();
-      const fxId = document.getElementById('proofFixtureId').value;
-      const fx = fixtures.find(f => f.id === fxId);
-      if (!fx) return;
+  
+document.getElementById('matchProofForm').addEventListener('submit', async e => {
+  e.preventDefault();
 
-      const file = document.getElementById('proofImageInput').files?.[0];
-      const imgData = file ? await compressImageFile(file, 640, 0.65) : '';
+  const currentUser = auth?.currentUser;
 
-      fx.submittedProof = {
-        homeGoals: parseInt(document.getElementById('proofHomeGoals').value, 10) || 0,
-        awayGoals: parseInt(document.getElementById('proofAwayGoals').value, 10) || 0,
-        screenshot: imgData,
-        submittedAt: new Date().toISOString()
-      };
+  if (!currentUser) {
+    return showToast('স্কোর জমা দিতে আগে login করুন', 'error');
+  }
 
-      await saveFixtureToStore(fx);
-      closeMatchProofModal();
-      showToast('ম্যাচের স্কোর ও স্ক্রিনশট জমা হয়েছে! অ্যাডমিন ভেরিফাই করবেন।', 'success');
-    });
+  const fxId = document.getElementById('proofFixtureId').value;
+  const fx = fixtures.find(f => f.id === fxId);
+
+  if (!fx) {
+    return showToast('ম্যাচ খুঁজে পাওয়া যায়নি!', 'error');
+  }
+
+  if (fx.status === 'finished') {
+    return showToast('এই ম্যাচের ফলাফল ইতোমধ্যে প্রকাশিত হয়েছে!', 'error');
+  }
+
+  if (fx.submittedProof) {
+    return showToast('এই ম্যাচের স্কোর ইতোমধ্যে জমা দেওয়া হয়েছে!', 'error');
+  }
+
+  const homeClub = clubs.find(c => c.id === fx.homeId);
+  const awayClub = clubs.find(c => c.id === fx.awayId);
+
+  const isAuthorizedPlayer =
+    homeClub?.playerUid === currentUser.uid ||
+    awayClub?.playerUid === currentUser.uid;
+
+  if (!isAuthorizedPlayer) {
+    return showToast('শুধু এই ম্যাচের দুই দলের মালিক স্কোর জমা দিতে পারবেন!', 'error');
+  }
+
+  const homeGoals = Number(document.getElementById('proofHomeGoals').value);
+  const awayGoals = Number(document.getElementById('proofAwayGoals').value);
+
+  if (
+    !Number.isInteger(homeGoals) ||
+    !Number.isInteger(awayGoals) ||
+    homeGoals < 0 || homeGoals > 20 ||
+    awayGoals < 0 || awayGoals > 20
+  ) {
+    return showToast('সঠিক স্কোর দিন!', 'error');
+  }
+
+  const file = document.getElementById('proofImageInput').files?.[0];
+
+  try {
+    const imgData = file
+      ? await compressImageFile(file, 640, 0.65)
+      : '';
+
+    await updateDoc(
+      doc(db, 'artifacts', appId, 'public', 'data', 'fixtures', fxId),
+      {
+        submittedProof: {
+          homeGoals,
+          awayGoals,
+          screenshot: imgData,
+          submittedBy: currentUser.uid,
+          submittedAt: new Date().toISOString()
+        }
+      }
+    );
+
+    closeMatchProofModal();
+
+    showToast(
+      'স্কোর জমা হয়েছে! অ্যাডমিনের অনুমোদনের অপেক্ষায় থাকুন।',
+      'success'
+    );
+
+  } catch (err) {
+    console.error('Match proof submission error:', err);
+    showToast('জমা হয়নি, আবার চেষ্টা করুন', 'error');
+  }
+});
+
 
     // ==================== ADMIN PANEL LOGIC (FIREBASE AUTH + FIRESTORE UID VERIFICATION) ====================
     window.openAdminModal = function() {
@@ -6131,14 +6816,22 @@
           <div class="bg-white p-4 rounded-2xl border ${c.status === 'pending' ? 'border-turmeric-500 bg-[#FFFDF5]' : 'border-terracotta-700/20'} flex flex-wrap items-center justify-between gap-3 text-xs">
             <div class="space-y-0.5">
               <div class="flex flex-wrap items-center gap-2">
-                <span class="font-serif font-extrabold text-base text-espresso">${c.clubName}</span>
+                <span class="font-serif font-extrabold text-base text-espresso">${esc(c.clubName)}</span>
                 <span class="px-2 py-0.5 rounded-full font-bold ${c.status === 'approved' ? 'bg-[#E3F1E1] text-forest-800' : 'bg-turmeric-400/30 text-terracotta-900'}">
                   ${c.status === 'approved' ? '✓ Approved' : '⏳ Pending'}
                 </span>
-                ${tourney ? `<span class="px-2 py-0.5 rounded-full bg-parchment-200 text-espresso font-bold">${tourney.title}</span>` : ''}
+                ${tourney ? `<span class="px-2 py-0.5 rounded-full bg-parchment-200 text-espresso font-bold">${esc(tourney.title)}</span>` : ''}
               </div>
-              <p class="text-espresso/75">ম্যানেজার: <strong>${c.managerName}</strong> • বিভাগ: ${c.division} • স্ট্রেংথ: ${toBn(c.strength)} • TrxID: <span class="font-mono font-bold">${c.trxId || 'N/A'}</span></p>
-              ${c.extraAnswer ? `<p class="text-[11px] font-bold text-terracotta-800">অতিরিক্ত উত্তর: ${c.extraAnswer}</p>` : ''}
+             <p class="text-espresso/75">ম্যানেজার: <strong>${esc(c.managerName)}</strong> • বিভাগ: ${esc(c.division)} • স্ট্রেংথ: ${toBn(c.strength)} • TrxID: <span class="font-mono font-bold">${esc(privateRegs[c.id]?.trxId || c.trxId || 'N/A')}</span></p>
+             ${c.status === 'approved' && c.playerCode ? `
+  <button
+    onclick="openClubModal('${c.id}')"
+    class="mt-2 px-3 py-1.5 rounded-lg bg-forest-100 text-forest-800 font-extrabold hover:bg-forest-200"
+  >
+    Official Player Code: ${esc(c.playerCode)} ↗
+  </button>
+` : ''}
+              ${c.extraAnswer ? `<p class="text-[11px] font-bold text-terracotta-800">অতিরিক্ত উত্তর: ${esc(c.extraAnswer)}</p>` : ''}
             </div>
 
             <div class="flex flex-wrap items-center gap-2">
@@ -6158,19 +6851,319 @@
         `;
       }).join('');
     }
+    // ==========================================
+// BEC UNIQUE PLAYER CODE GENERATOR
+// ==========================================
 
-    window.adminApproveClub = async function(clubId) {
-      const club = clubs.find(c => c.id === clubId);
-      if (!club) return;
-      club.status = 'approved';
-      await saveClubToStore(club);
-      showToast(`“${club.clubName}” অনুমোদিত হয়েছে!`, 'success');
+async function generateUniquePlayerCode(clubId) {
+  const characters = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+
+  for (let attempt = 0; attempt < 10; attempt++) {
+
+    const randomValues = new Uint8Array(16);
+    crypto.getRandomValues(randomValues);
+
+    let randomCode = '';
+
+    for (const value of randomValues) {
+      randomCode += characters[value % characters.length];
+    }
+
+    const playerCode = `BEC-${randomCode.slice(0,4)}-${randomCode.slice(4,8)}-${randomCode.slice(8,12)}-${randomCode.slice(12,16)}`;
+
+    const codeRef = doc(
+      db,
+      'artifacts',
+      appId,
+      'public',
+      'data',
+      'playerCodes',
+      playerCode
+    );
+
+    const existingCode = await getDoc(codeRef);
+
+    if (!existingCode.exists()) {
+
+      await setDoc(codeRef, {
+        clubId: clubId,
+        playerCode: playerCode,
+        createdAt: new Date().toISOString()
+      });
+
+      return playerCode;
+    }
+  }
+
+  throw new Error('Unique Player Code তৈরি করা সম্ভব হয়নি!');
+}
+
+// ==========================================
+// BEC OFFICIAL PLAYER PASS DOWNLOAD
+// ==========================================
+
+window.downloadOfficialPlayerPass = function(clubId) {
+  const c = clubs.find(item => item.id === clubId);
+
+  if (!c || c.status !== 'approved' || !c.playerCode) {
+    showToast('অনুমোদিত Player Pass পাওয়া যায়নি!', 'error');
+    return;
+  }
+
+  const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
+    '&': '&amp;',
+    '<': '&lt;',
+    '>': '&gt;',
+    '"': '&quot;',
+    "'": '&#39;'
+  }[ch]));
+
+  const tourney = tournaments.find(t => t.id === c.tournamentId);
+  const win = window.open('', '_blank');
+
+  if (!win) {
+    showToast('Popup Block হয়েছে। Browser-এ Popup Allow করুন।', 'error');
+    return;
+  }
+
+  win.document.write(`
+    <!DOCTYPE html>
+    <html lang="bn">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>BEC Official Player Pass</title>
+
+      <style>
+        * { box-sizing: border-box; }
+
+        body {
+          margin: 0;
+          padding: 30px;
+          background: #eee8dc;
+          font-family: Arial, sans-serif;
+          color: #fff;
+        }
+
+        .pass {
+          max-width: 440px;
+          margin: 20px auto;
+          padding: 30px;
+          background: linear-gradient(145deg,#6E261B,#261B15,#152E12);
+          border: 4px solid #F2A93B;
+          border-radius: 22px;
+        }
+
+        .heading {
+          text-align: center;
+          border-bottom: 1px solid #F2A93B;
+          padding-bottom: 18px;
+        }
+
+        .heading h1 {
+          color: #F2A93B;
+          font-size: 23px;
+          margin: 5px;
+        }
+
+        .season { font-size: 12px; color: #eee; }
+
+        .code {
+          margin: 25px 0;
+          padding: 17px 8px;
+          background: #20421C;
+          border: 2px solid #F2A93B;
+          border-radius: 12px;
+          text-align: center;
+        }
+
+        .code small {
+          display: block;
+          color: #F2A93B;
+          margin-bottom: 10px;
+        }
+
+        .code strong {
+          font-size: 19px;
+          letter-spacing: 1px;
+          overflow-wrap: anywhere;
+        }
+
+        .details {
+          padding: 12px 0;
+          border-bottom: 1px solid #ffffff30;
+        }
+
+        .details small {
+          display: block;
+          color: #F2A93B;
+          margin-bottom: 5px;
+        }
+
+        .details strong { font-size: 16px; }
+
+        .approved {
+          text-align: center;
+          margin-top: 22px;
+          color: #F2A93B;
+          font-weight: bold;
+        }
+
+        .footer {
+          text-align: center;
+          font-size: 10px;
+          margin-top: 25px;
+          color: #ddd;
+        }
+
+        .print-btn {
+          display: block;
+          margin: 20px auto;
+          padding: 12px 25px;
+          background: #20421C;
+          color: white;
+          border: 0;
+          border-radius: 10px;
+          cursor: pointer;
+          font-weight: bold;
+        }
+
+        @media print {
+          @page { size: A5 portrait; margin: 10mm; }
+          body { background: white; padding: 0; }
+          .pass {
+            margin: 0 auto;
+            print-color-adjust: exact;
+            -webkit-print-color-adjust: exact;
+          }
+          .print-btn { display: none; }
+        }
+      </style>
+    </head>
+
+    <body>
+      <div class="pass">
+        <div class="heading">
+          <h1>BANGLAR eFOOTBALL</h1>
+          <div class="season">OFFICIAL PLAYER IDENTITY PASS</div>
+          <p>${safe(tourney?.title || 'Banglar eFootball Championship')}</p>
+        </div>
+
+        <div class="code">
+          <small>OFFICIAL SECRET PLAYER CODE</small>
+          <strong>${safe(c.playerCode)}</strong>
+        </div>
+
+        <div class="details">
+          <small>PLAYER / MANAGER NAME</small>
+          <strong>${safe(c.managerName)}</strong>
+        </div>
+
+        <div class="details">
+          <small>REGISTERED CLUB</small>
+          <strong>${safe(c.clubName)}</strong>
+        </div>
+
+        <div class="details">
+          <small>KONAMI USER ID</small>
+          <strong>${safe(c.konamiId)}</strong>
+        </div>
+
+        <div class="details">
+          <small>DIVISION / DISTRICT</small>
+          <strong>${safe(c.division)}</strong>
+        </div>
+
+        <div class="details">
+          <small>TEAM STRENGTH</small>
+          <strong>${safe(c.strength)}</strong>
+        </div>
+
+        <div class="approved">
+          ✓ OFFICIALLY APPROVED PLAYER
+        </div>
+
+        <div class="footer">
+          BANGLAR eFOOTBALL CHAMPIONSHIP<br>
+          Keep this pass as your registration proof.
+        </div>
+      </div>
+
+      <button class="print-btn" onclick="window.print()">
+        Download / Save as PDF
+      </button>
+    </body>
+    </html>
+  `);
+
+  win.document.close();
+  win.focus();
+
+  setTimeout(() => win.print(), 700);
+};
+
+
+window.adminApproveClub = async function(clubId) {
+  if (!isAdminUnlocked) {
+    showToast('শুধুমাত্র অ্যাডমিন এই কাজ করতে পারবেন!', 'error');
+    return;
+  }
+
+  const club = clubs.find(c => c.id === clubId);
+  if (!club) return;
+
+  try {
+    let playerCode = club.playerCode;
+
+    // আগে Code তৈরি না হয়ে থাকলে নতুন Code তৈরি হবে
+    if (!playerCode) {
+      playerCode = await generateUniquePlayerCode(clubId);
+    }
+
+    const updatedClub = {
+      ...club,
+      status: 'approved',
+      playerCode: playerCode
     };
+
+    const saved = await saveClubToStore(updatedClub);
+
+    if (!saved) return;
+
+    showToast(
+      `“${updatedClub.clubName}” অনুমোদিত হয়েছে! Player Code: ${playerCode}`,
+      'success'
+    );
+
+  } catch (error) {
+    console.error('Player approval error:', error);
+    showToast('Player approve করতে সমস্যা হয়েছে!', 'error');
+  }
+};
+
+    window.migratePrivateData = async function() {
+  if (!isAdminUnlocked) return 'আগে admin login করুন';
+  let n = 0;
+  for (const c of [...clubs]) {
+    if (c.whatsapp !== undefined || c.trxId !== undefined) {
+      if (await saveClubToStore(c)) n++;
+    }
+  }
+  return n;
+};
 
     window.adminDeleteClub = async function(clubId) {
-      await deleteClubFromStore(clubId);
-      showToast('দলটি মুছে ফেলা হয়েছে।', 'info');
-    };
+  if (!isAdminUnlocked) {
+    showToast('শুধুমাত্র অ্যাডমিন এই কাজ করতে পারবেন!', 'error');
+    return;
+  }
+
+  const deleted = await deleteClubFromStore(clubId);
+
+  if (!deleted) return;
+
+  showToast('দলটি মুছে ফেলা হয়েছে।', 'info');
+};
 
     window.openEditClubDrawer = function(clubId) {
       const box = document.getElementById('adminClubEditorBox');
@@ -6178,7 +7171,7 @@
       divSel.innerHTML = siteConfig.divisions.map(d => `<option value="${d}">${d}</option>`).join('');
 
       const tSel = document.getElementById('editClubTournamentId');
-      tSel.innerHTML = tournaments.map(t => `<option value="${t.id}">${t.title}</option>`).join('');
+      tSel.innerHTML = tournaments.map(t => `<option value="${t.id}">${esc(t.title)}</option>`).join('');
 
       if (!clubId) {
         document.getElementById('admClubEditorTitle').textContent = 'সরাসরি নতুন দল যোগ করুন';
@@ -6193,13 +7186,13 @@
         document.getElementById('editTrxId').value = 'ADMIN-ADD';
         document.getElementById('editBio').value = 'অ্যাডমিন কর্তৃক সরাসরি নিবন্ধিত দল।';
         document.getElementById('editCrestColor').value = '#2D5A27';
-        ['Mp', 'W', 'D', 'L', 'Gf', 'Ga'].forEach(k => document.getElementById(`editStat${k}`).value = 0);
+        
         const defXi = makeDefaultSquad("P. Čech (100)", "R. Carlos (97)", "P. Maldini (100)", "A. Nesta (99)", "Cafu (98)", "P. Vieira (99)", "L. Matthäus (98)", "J. Cruyff (103)", "Neymar Jr (100)", "Rummenigge (102)", "L. Messi (101)");
         Object.entries(defXi).forEach(([pos, val]) => document.getElementById(`editXi_${pos}`).value = val);
       } else {
         const c = clubs.find(item => item.id === clubId);
         if (!c) return;
-        document.getElementById('admClubEditorTitle').textContent = `এডিট: ${c.clubName}`;
+        document.getElementById('admClubEditorTitle').textContent = `এডিট: ${esc(c.clubName)}`;
         document.getElementById('editClubId').value = c.id;
         tSel.value = c.tournamentId || tournaments[0]?.id || 'tourney_s4_grand';
         document.getElementById('editClubName').value = c.clubName;
@@ -6209,15 +7202,10 @@
         document.getElementById('editStrength').value = c.strength;
         document.getElementById('editPlaystyle').value = c.playstyle;
         document.getElementById('editStatus').value = c.status;
-        document.getElementById('editTrxId').value = c.trxId || '';
+       document.getElementById('editTrxId').value = privateRegs[c.id]?.trxId || c.trxId || '';
         document.getElementById('editBio').value = c.bio || '';
         document.getElementById('editCrestColor').value = c.crestColor || '#2D5A27';
-        document.getElementById('editStatMp').value = c.mp || 0;
-        document.getElementById('editStatW').value = c.w || 0;
-        document.getElementById('editStatD').value = c.d || 0;
-        document.getElementById('editStatL').value = c.l || 0;
-        document.getElementById('editStatGf').value = c.gf || 0;
-        document.getElementById('editStatGa').value = c.ga || 0;
+              
         const xi = c.startingXI || {};
         ['GK', 'LB', 'CB1', 'CB2', 'RB', 'DMF', 'CMF', 'AMF', 'LWF', 'CF', 'RWF'].forEach(pos => {
           document.getElementById(`editXi_${pos}`).value = xi[pos] || '';
@@ -6255,26 +7243,61 @@
         trxId: document.getElementById('editTrxId').value.trim(),
         bio: document.getElementById('editBio').value.trim(),
         crestColor: document.getElementById('editCrestColor').value,
-        mp: parseInt(document.getElementById('editStatMp').value, 10) || 0,
-        w: parseInt(document.getElementById('editStatW').value, 10) || 0,
-        d: parseInt(document.getElementById('editStatD').value, 10) || 0,
-        l: parseInt(document.getElementById('editStatL').value, 10) || 0,
-        gf: parseInt(document.getElementById('editStatGf').value, 10) || 0,
-        ga: parseInt(document.getElementById('editStatGa').value, 10) || 0,
+             
         startingXI: xiObj
       };
 
-      await saveClubToStore(updatedClub);
-      closeEditClubDrawer();
-      showToast(`“${updatedClub.clubName}”-এর তথ্য সংরক্ষিত হয়েছে!`, 'success');
-    });
+     const saved = await saveClubToStore(updatedClub);
 
+if (!saved) return;
+
+closeEditClubDrawer();
+showToast(`“${updatedClub.clubName}”-এর তথ্য সংরক্ষিত হয়েছে!`, 'success');
+    });
+    function refreshFixtureClubOptions() {
+      const tId = document.getElementById('admFixtureTournament')?.value;
+      const homeSel = document.getElementById('admHomeClub');
+      const awaySel = document.getElementById('admAwayClub');
+      if (!homeSel || !awaySel) return;
+
+      const prevHome = homeSel.value;
+      const prevAway = awaySel.value;
+
+      const list = clubs.filter(c =>
+        c.status === 'approved' &&
+        (!tId || (c.tournamentId || 'tourney_s4_grand') === tId)
+      );
+      const opts = list.map(c => `<option value="${c.id}">${esc(c.clubName)}</option>`).join('');
+      homeSel.innerHTML = opts;
+      awaySel.innerHTML = opts;
+
+      if (list.some(c => c.id === prevHome)) homeSel.value = prevHome;
+      if (list.some(c => c.id === prevAway)) awaySel.value = prevAway;
+      else if (list.length > 1) awaySel.value = list.find(c => c.id !== homeSel.value)?.id || awaySel.value;
+    }
+    window.refreshFixtureClubOptions = refreshFixtureClubOptions;
     // Fixtures Admin
     function renderAdminFixturesList() {
-      const approved = clubs.filter(c => c.status === 'approved');
-      const opts = approved.map(c => `<option value="${c.id}">${c.clubName}</option>`).join('');
-      document.getElementById('admHomeClub').innerHTML = opts;
-      document.getElementById('admAwayClub').innerHTML = opts;
+       
+      // Populate Fixture Tournament Selector
+const fixtureTournamentSelect = document.getElementById('admFixtureTournament');
+
+if (fixtureTournamentSelect) {
+  const previousValue = fixtureTournamentSelect.value;
+
+  fixtureTournamentSelect.innerHTML = tournaments.map(t => `
+    <option value="${t.id}">${esc(t.title)}</option>
+  `).join('');
+
+  if (tournaments.some(t => t.id === previousValue)) {
+    fixtureTournamentSelect.value = previousValue;
+  } else if (tournaments.some(t => t.id === selectedStandingsTournamentId)) {
+    fixtureTournamentSelect.value = selectedStandingsTournamentId;
+  } else if (tournaments.length) {
+    fixtureTournamentSelect.value = tournaments[0].id;
+  }
+}
+      refreshFixtureClubOptions();
 
       const box = document.getElementById('adminFixturesManageList');
       box.innerHTML = fixtures.map(fx => {
@@ -6286,9 +7309,17 @@
         return `
           <div class="bg-white p-4 rounded-2xl border border-terracotta-700/20 flex flex-wrap items-center justify-between gap-3 text-xs">
             <div>
-              <span class="font-bold text-terracotta-700">${fx.round} • ${fx.time}</span>
-              <p class="font-serif font-extrabold text-base text-espresso mt-0.5">${home.clubName} vs ${away.clubName}</p>
+<span class="font-bold text-terracotta-700">${esc(fx.round)} • ${esc(fx.time)} • ${esc(((tournaments.find(t => t.id === fixtureTournamentId(fx))) || {}).title || '')}</span>
+              <p class="font-serif font-extrabold text-base text-espresso mt-0.5">${esc(home.clubName)} vs ${esc(away.clubName)}</p>
               ${fx.submittedProof ? `<span class="text-forest-700 font-bold">📩 প্লেয়ার স্কোর জমা: ${toBn(fx.submittedProof.homeGoals)} - ${toBn(fx.submittedProof.awayGoals)}</span>` : ''}
+              ${fx.submittedProof?.screenshot ? `
+  <img
+    src="${fx.submittedProof.screenshot}"
+    alt="Match Proof"
+    class="mt-2 w-40 rounded-xl border border-forest-700/30 cursor-pointer"
+    onclick="window.open(this.src, '_blank')"
+  />
+` : ''}
             </div>
 
             <div class="flex items-center gap-2">
@@ -6298,6 +7329,10 @@
               <button onclick="adminSaveFixtureScore('${fx.id}')" class="px-3.5 py-1.5 bg-forest-700 hover:bg-forest-800 text-parchment-50 font-bold rounded-full">
                 স্কোর পাবলিশ করুন
               </button>
+                            ${fx.status === 'finished' ? `
+              <button onclick="adminResetFixtureScore('${fx.id}')" class="px-3.5 py-1.5 bg-terracotta-700 hover:bg-terracotta-800 text-parchment-50 font-bold rounded-full">
+                ফলাফল বাতিল
+              </button>` : ''}
             </div>
           </div>
         `;
@@ -6312,49 +7347,82 @@
         showToast('একই দলের মধ্যে ম্যাচ হতে পারে না!', 'error');
         return;
       }
-      const newFx = {
-        id: 'fx_' + Date.now(),
-        round: document.getElementById('admRoundName').value.trim(),
-        homeId, awayId,
-        time: document.getElementById('admRoundTime').value.trim(),
-        status: 'upcoming',
-        homeGoals: null, awayGoals: null, submittedProof: null
-      };
-      await saveFixtureToStore(newFx);
+ const homeClub = clubs.find(c => c.id === homeId);
+const awayClub = clubs.find(c => c.id === awayId);
+
+const tournamentId = document.getElementById('admFixtureTournament').value;
+
+if (!tournamentId) {
+  showToast('প্রথমে একটি টুর্নামেন্ট নির্বাচন করুন!', 'error');
+  return;
+}
+
+const belongsToTournament = club =>
+  club && (club.tournamentId || 'tourney_s4_grand') === tournamentId;
+
+if (!belongsToTournament(homeClub) || !belongsToTournament(awayClub)) {
+  showToast('নির্বাচিত টুর্নামেন্টের দল বাছাই করুন!', 'error');
+  return;
+}
+const newFx = {
+  id: 'fx_' + Date.now(),
+  tournamentId: tournamentId,
+  round: document.getElementById('admRoundName').value.trim(),
+  homeId, awayId,
+  time: document.getElementById('admRoundTime').value.trim(),
+  status: 'upcoming',
+  homeGoals: null, awayGoals: null, submittedProof: null
+};
+      const saved = await saveFixtureToStore(newFx);
+if (!saved) return;
       e.target.reset();
+            refreshFixtureClubOptions();
       showToast('নতুন ম্যাচ ফিক্সচার যোগ হয়েছে!', 'success');
     });
 
-    window.adminSaveFixtureScore = async function(fxId) {
-      const fx = fixtures.find(f => f.id === fxId);
-      if (!fx) return;
-      const hg = parseInt(document.getElementById(`admScoreH_${fxId}`).value, 10) || 0;
-      const ag = parseInt(document.getElementById(`admScoreA_${fxId}`).value, 10) || 0;
+  
+window.adminSaveFixtureScore = async function(fxId) {
+  const fx = fixtures.find(f => f.id === fxId);
+  if (!fx) return;
 
-      if (fx.status !== 'finished') {
-        const home = clubs.find(c => c.id === fx.homeId);
-        const away = clubs.find(c => c.id === fx.awayId);
-        if (home && away) {
-          home.mp = (home.mp || 0) + 1;
-          away.mp = (away.mp || 0) + 1;
-          home.gf = (home.gf || 0) + hg;
-          home.ga = (home.ga || 0) + ag;
-          away.gf = (away.gf || 0) + ag;
-          away.ga = (away.ga || 0) + hg;
-          if (hg > ag) { home.w = (home.w || 0) + 1; away.l = (away.l || 0) + 1; }
-          else if (ag > hg) { away.w = (away.w || 0) + 1; home.l = (home.l || 0) + 1; }
-          else { home.d = (home.d || 0) + 1; away.d = (away.d || 0) + 1; }
-          await saveClubToStore(home);
-          await saveClubToStore(away);
-        }
-      }
+  const hg = parseInt(document.getElementById(`admScoreH_${fxId}`).value, 10);
+  const ag = parseInt(document.getElementById(`admScoreA_${fxId}`).value, 10);
 
-      fx.status = 'finished';
-      fx.homeGoals = hg;
-      fx.awayGoals = ag;
-      await saveFixtureToStore(fx);
-      showToast('অফিশিয়াল ম্যাচ স্কোর ও পয়েন্ট টেবিল আপডেট হয়েছে!', 'success');
-    };
+  if (Number.isNaN(hg) || Number.isNaN(ag) || hg < 0 || ag < 0) {
+    showToast('সঠিক স্কোর দিন (০ বা তার বেশি)', 'error');
+    return;
+  }
+
+  fx.status = 'finished';
+  fx.homeGoals = hg;
+  fx.awayGoals = ag;
+  fx.finishedAt = fx.finishedAt || new Date().toISOString();
+
+  const saved = await saveFixtureToStore(fx);
+if (!saved) return;
+  renderLeaderboardPage();
+
+  showToast('ম্যাচ স্কোর সেভ হয়েছে, লিডারবোর্ড আপডেট হয়েছে!', 'success');
+};
+window.adminResetFixtureScore = async function(fxId) {
+  const fx = fixtures.find(f => f.id === fxId);
+  if (!fx) return;
+
+  if (!confirm('এই ম্যাচের ফলাফল বাতিল করবেন? পয়েন্ট টেবিল ও লিডারবোর্ড থেকে এই ম্যাচ বাদ যাবে।')) return;
+
+  fx.status = 'upcoming';
+  fx.homeGoals = null;
+  fx.awayGoals = null;
+  fx.submittedProof = null;
+  delete fx.finishedAt;
+
+  const saved = await saveFixtureToStore(fx);
+  if (!saved) return;
+  renderLeaderboardPage();
+
+  showToast('ফলাফল বাতিল হয়েছে, টেবিল ও লিডারবোর্ড ঠিক হয়েছে!', 'success');
+};
+
 
     // Rules & Divisions Admin
     function renderAdminRulesAndDivisions() {
@@ -6370,7 +7438,7 @@
       rulesBox.innerHTML = (siteConfig.rules || []).map((r, idx) => `
         <div class="bg-parchment-50 p-3.5 rounded-2xl border border-terracotta-700/20 space-y-2 text-xs">
           <div class="flex items-center justify-between gap-2">
-            <input type="text" data-ridx="${idx}" class="adm-rule-title flex-1 px-3 py-1.5 rounded-xl bg-white border font-bold" value="${r.title}" />
+            <input type="text" data-ridx="${idx}" class="adm-rule-title flex-1 px-3 py-1.5 rounded-xl bg-white border font-bold" value="${esc(r.title)}" />
             <button type="button" onclick="adminDeleteRuleCard(${idx})" class="text-red-600 font-bold px-2">মুছুন</button>
           </div>
           <textarea data-ridx="${idx}" rows="3" class="adm-rule-items w-full px-3 py-1.5 rounded-xl bg-white border">${(r.items || []).join('\n')}</textarea>
@@ -6432,6 +7500,10 @@
     };
 
     window.resetAllToDefaults = async function() {
+        if (!isAdminUnlocked) {
+    showToast('শুধুমাত্র অ্যাডমিন এই কাজ করতে পারবেন!', 'error');
+    return;
+  }
       await saveConfigToStore(JSON.parse(JSON.stringify(defaultSiteConfig)));
       tournaments = JSON.parse(JSON.stringify(defaultTournaments));
       localStorage.setItem('bec_tournaments_v1', JSON.stringify(tournaments));
@@ -6500,7 +7572,7 @@
       else if (ovr >= 82) tierLabel = '🥇 S এলিট ডিভিশন টায়ার';
 
       document.getElementById('repTierBadge').textContent = tierLabel;
-      document.getElementById('repPlayerHeadline').innerHTML = `${username} <span class="text-sm font-mono text-turmeric-400 block sm:inline">(${konamiId})</span>`;
+      document.getElementById('repPlayerHeadline').innerHTML = `${esc(username)} <span class="text-sm font-mono text-turmeric-400 block sm:inline">(${esc(konamiId)})</span>`;
       document.getElementById('repPlayerMeta').textContent = `Division ${division} • সর্বোচ্চ রেটিং: ${toBn(highestRating)} • ফর্মেশন: ${formation} (${playstyle})`;
       document.getElementById('repOverallScore').textContent = toBn(ovr);
 
@@ -6549,8 +7621,8 @@
         isEligible ? `টিম স্ট্রেংথ (${toBn(strength)}) টুর্নামেন্টের অনুমোদিত সীমার মধ্যে রয়েছে।` : `টুর্নামেন্টে খেলতে সাবস্টিটিউট বেঞ্চ থেকে স্ট্রেংথ ${toBn(siteConfig.maxStrength)}-এর নিচে নামিয়ে আনুন।`
       ];
 
-      document.getElementById('repStrengthsList').innerHTML = strengths.map(s => `<li>${s}</li>`).join('');
-      document.getElementById('repWeaknessesList').innerHTML = weaknesses.map(w => `<li>${w}</li>`).join('');
+      document.getElementById('repStrengthsList').innerHTML = strengths.map(s => `<li>${esc(s)}</li>`).join('');
+      document.getElementById('repWeaknessesList').innerHTML = weaknesses.map(w => `<li>${esc(w)}</li>`).join('');
 
       lastAnalyzedProfile = { konamiId, username, strength, playstyle, formation, ovr };
       analysisHistory = [lastAnalyzedProfile, ...analysisHistory.filter(h => h.konamiId !== konamiId)].slice(0, 4);
@@ -6623,8 +7695,8 @@
       box.innerHTML = analysisHistory.map(h => `
         <div class="bg-white p-3 rounded-2xl border border-terracotta-700/15 flex items-center justify-between">
           <div>
-            <p class="font-bold text-espresso">${h.username}</p>
-            <p class="font-mono text-[11px] text-espresso/65">${h.konamiId}</p>
+            <p class="font-bold text-espresso">${esc(h.username)}</p>
+            <p class="font-mono text-[11px] text-espresso/65">${esc(h.konamiId)}</p>
           </div>
           <span class="px-2.5 py-1 rounded-full bg-forest-700 text-parchment-50 font-serif font-extrabold">OVR ${toBn(h.ovr)}</span>
         </div>
@@ -6741,7 +7813,7 @@
       toast.className = `pointer-events-auto max-w-sm px-4 py-3 rounded-2xl border-2 shadow-2xl flex items-center gap-3 text-xs sm:text-sm font-bold toast-in ${palette[type] || palette.info}`;
       toast.innerHTML = `
         <i class="fa-solid ${iconMap[type] || iconMap.info} text-base shrink-0"></i>
-        <span class="leading-snug">${message}</span>
+        <span class="leading-snug">${esc(message)}</span>
       `;
       container.appendChild(toast);
 
@@ -6837,12 +7909,25 @@
     }
 
     // ==================== INITIALIZE APPLICATION ====================
-    window.addEventListener('DOMContentLoaded', () => {
-      renderAll();
-      startCountdownLoop();
-      initAmbientStadiumParticles();
-      initCloudSync();
-    });
+window.addEventListener('DOMContentLoaded', () => {
+  renderAll();
+
+  const sharedPollId = new URLSearchParams(window.location.search).get('poll');
+
+  if (sharedPollId) {
+    switchAppPage('polls');
+    setTimeout(() => {
+      const targetPoll = document.getElementById(`poll-${sharedPollId}`);
+      if (targetPoll) {
+        targetPoll.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    }, 1000);
+  }
+
+  startCountdownLoop();
+  initAmbientStadiumParticles();
+  initCloudSync();
+});
   </script>
 </body>
 </html>
