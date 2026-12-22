@@ -2856,7 +2856,7 @@ header button[onclick="switchAppPage('tournaments')"]:hover,
   EmailAuthProvider
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
 
-   import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+   import {getCountFromServer, query, where, serverTimestamp, getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // ==================== USER FIREBASE PROJECT CONFIGURATION ====================
     const firebaseConfig = {
@@ -3536,8 +3536,14 @@ onSnapshot(fixturesCol, async snapshot => {
           }
         } else {
           polls = snapshot.docs.map(d => ({ id: d.id, ...d.data() }));
-          localStorage.setItem('bec_polls_v1', JSON.stringify(polls));
-          renderPollsEverywhere();
+polls.forEach(p => p.options.forEach(o => o.votes = 0));
+try {
+  await Promise.all(polls.map(loadVoteCounts));
+} catch (err) {
+  console.warn('Vote count error:', err.message);
+}
+localStorage.setItem('bec_polls_v1', JSON.stringify(polls));
+renderPollsEverywhere();
         }
       }, err => console.warn('Polls snapshot error:', err.message));
     }
@@ -5970,21 +5976,33 @@ setInterval(() => {
       showToast('নতুন কমিউনিটি পোল প্রকাশিত হয়েছে!', 'success');
     });
 
-   window.castVoteOnPoll = async function(pollId, optionId) {
-  if (!auth?.currentUser) return showToast('ভোট দিতে আগে login করুন', 'error');
+ async function loadVoteCounts(poll) {
+  const votesCol = collection(db, 'artifacts', appId, 'public', 'data', 'polls', poll.id, 'votes');
+  await Promise.all(poll.options.map(async o => {
+    const snap = await getCountFromServer(query(votesCol, where('optionId', '==', o.id)));
+    o.votes = snap.data().count;
+  }));
+}
+
+window.castVoteOnPoll = async function(pollId, optionId) {
+  const uid = auth?.currentUser?.uid;
+  if (!uid) return showToast('ভোট দিতে আগে login করুন', 'error');
   if (userVotedPolls[pollId]) return showToast('আপনি ইতিমধ্যে এই পোলে ভোট দিয়েছেন!', 'info');
   const poll = polls.find(p => p.id === pollId);
   if (!poll) return;
-  const options = poll.options.map(o => o.id === optionId ? { ...o, votes: (o.votes || 0) + 1 } : o);
   try {
-    await updateDoc(doc(db, 'artifacts', appId, 'public', 'data', 'polls', pollId), { options });
+    await setDoc(
+      doc(db, 'artifacts', appId, 'public', 'data', 'polls', pollId, 'votes', uid),
+      { optionId, createdAt: serverTimestamp() }
+    );
     userVotedPolls[pollId] = optionId;
     localStorage.setItem('bec_user_voted_polls', JSON.stringify(userVotedPolls));
-    poll.options = options;
+    await loadVoteCounts(poll);
     renderPollsEverywhere();
     showToast('আপনার মূল্যবান ভোট গৃহীত হয়েছে!', 'success');
   } catch (err) {
-    showToast('ভোট জমা হয়নি', 'error');
+    console.error(err);
+    showToast('ভোট জমা হয়নি। হয়তো আগেই ভোট দিয়েছেন।', 'error');
   }
 };
 
