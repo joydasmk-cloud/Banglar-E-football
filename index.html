@@ -756,6 +756,66 @@ header button[onclick="switchAppPage('tournaments')"]:hover,
               </div>
             </div>
 
+            <!-- Player Account Information -->
+            <div id="homeRegAccountBox" class="bg-gradient-to-r from-[#E3F1E1] to-[#F7F1D5] border-2 border-forest-700/25 rounded-2xl p-4 space-y-3">
+              <div>
+                <h3 class="text-sm font-extrabold text-forest-900">
+                  <i class="fa-solid fa-user-shield mr-1 text-terracotta-700"></i>
+                  প্লেয়ার অ্যাকাউন্ট তৈরি করুন
+                </h3>
+                <p class="text-xs text-espresso/70 mt-1">
+                  এই ইমেইল ও পাসওয়ার্ড দিয়ে পরবর্তীতে Player Login করতে পারবেন।
+                </p>
+              </div>
+
+              <div>
+                <label class="block text-xs font-extrabold text-espresso mb-1.5">
+                  ইমেইল অ্যাড্রেস *
+                </label>
+                <input
+                  type="email"
+                  id="regAccountEmail"
+                  required
+                  autocomplete="email"
+                  placeholder="example@gmail.com"
+                  class="w-full px-4 py-2.5 rounded-xl bg-white border border-forest-700/25 focus:border-forest-700 outline-none text-sm"
+                />
+              </div>
+
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <div>
+                  <label class="block text-xs font-extrabold text-espresso mb-1.5">
+                    পাসওয়ার্ড *
+                  </label>
+                  <input
+                    type="password"
+                    id="regAccountPassword"
+                    required
+                    minlength="6"
+                    autocomplete="new-password"
+                    placeholder="কমপক্ষে ৬ অক্ষর"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-forest-700/25 focus:border-forest-700 outline-none text-sm"
+                  />
+                </div>
+
+                <div>
+                  <label class="block text-xs font-extrabold text-espresso mb-1.5">
+                    পাসওয়ার্ড নিশ্চিত করুন *
+                  </label>
+                  <input
+                    type="password"
+                    id="regAccountConfirmPassword"
+                    required
+                    minlength="6"
+                    autocomplete="new-password"
+                    placeholder="আবার পাসওয়ার্ড লিখুন"
+                    class="w-full px-4 py-2.5 rounded-xl bg-white border border-forest-700/25 focus:border-forest-700 outline-none text-sm"
+                  />
+                </div>
+              </div>
+            </div>
+
+
             <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
               <div>
                 <label class="block text-xs font-extrabold text-espresso mb-1.5">Konami User ID *</label>
@@ -2784,14 +2844,18 @@ header button[onclick="switchAppPage('tournaments')"]:hover,
   <!-- ==================== FIREBASE CLOUD + MULTI-TOURNAMENT, LEADERBOARD & PORTAL ENGINE ==================== -->
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+   
    import {
   getAuth,
   signInWithEmailAndPassword,
   createUserWithEmailAndPassword,
   signOut,
   onAuthStateChanged,
-  signInAnonymously
+  signInAnonymously,
+  linkWithCredential,
+  EmailAuthProvider
 } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+
    import { getFirestore, doc, getDoc, setDoc, deleteDoc, onSnapshot, collection, updateDoc, writeBatch } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
 
     // ==================== USER FIREBASE PROJECT CONFIGURATION ====================
@@ -3488,6 +3552,25 @@ onSnapshot(fixturesCol, async snapshot => {
         onAuthStateChanged(auth, async currentUser => {
           user = currentUser;
           if (currentUser) {
+          const accountBox = document.getElementById('homeRegAccountBox');
+
+const accountInputs = [
+  document.getElementById('regAccountEmail'),
+  document.getElementById('regAccountPassword'),
+  document.getElementById('regAccountConfirmPassword')
+];
+
+const hasPlayerAccount = !currentUser.isAnonymous;
+
+if (accountBox) {
+  accountBox.classList.toggle('hidden', hasPlayerAccount);
+}
+
+accountInputs.forEach(input => {
+  if (input) {
+    input.required = !hasPlayerAccount;
+  }
+});
             const check = await verifyAdminInFirestore(currentUser);
             if (check.ok) {
               isAdminUnlocked = true;
@@ -6461,6 +6544,105 @@ box.innerHTML = visible.map(fx => {
         showToast(reg.error, 'error');
         return;
       }
+
+      // ==================== CREATE / LINK PLAYER ACCOUNT ====================
+      const accountEmail = document.getElementById('regAccountEmail').value.trim();
+      const accountPassword = document.getElementById('regAccountPassword').value;
+      const confirmPassword = document.getElementById('regAccountConfirmPassword').value;
+
+      if (!auth) {
+        showToast('Firebase Authentication সংযোগ পাওয়া যায়নি!', 'error');
+        return;
+      }
+
+      let registrationUser = auth.currentUser;
+      if (registrationUser && !registrationUser.isAnonymous) {
+  // আগে থেকেই লগইন করা Player Account ব্যবহার হবে
+} else {
+  if (accountPassword !== confirmPassword) {
+    showToast('দুটি পাসওয়ার্ড মিলছে না!', 'error');
+    return;
+  }
+
+  if (accountPassword.length < 6) {
+    showToast('পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে!', 'error');
+    return;
+  }
+}
+
+      try {
+        if (registrationUser && registrationUser.isAnonymous) {
+          const credential = EmailAuthProvider.credential(
+            accountEmail,
+            accountPassword
+          );
+
+          const linkedUser = await linkWithCredential(
+            registrationUser,
+            credential
+          );
+
+          registrationUser = linkedUser.user;
+
+        } else if (!registrationUser) {
+          const createdUser = await createUserWithEmailAndPassword(
+            auth,
+            accountEmail,
+            accountPassword
+          );
+
+          registrationUser = createdUser.user;
+        }
+
+     const playerProfile = {
+  ...(currentPlayerProfile || {}),
+  uid: registrationUser.uid,
+  email: registrationUser.email || accountEmail,
+  managerName: currentPlayerProfile?.managerName || document.getElementById('regManagerName').value.trim(),
+  clubName: currentPlayerProfile?.clubName || document.getElementById('regClubName').value.trim(),
+  konamiId: currentPlayerProfile?.konamiId || document.getElementById('regKonamiId').value.trim().toUpperCase(),
+  division: currentPlayerProfile?.division || document.getElementById('regDivision').value,
+  strength: currentPlayerProfile?.strength || strength,
+  playstyle: currentPlayerProfile?.playstyle || document.getElementById('regPlaystyle').value,
+  whatsapp: currentPlayerProfile?.whatsapp || reg.whatsapp,
+  bio: currentPlayerProfile?.bio || 'বাংলার ই-ফুটবল চ্যাম্পিয়নশিপের একজন সক্রিয় ম্যানেজার।',
+  avatar: currentPlayerProfile?.avatar || '',
+  createdAt: currentPlayerProfile?.createdAt || new Date().toISOString()
+};
+        await setDoc(
+          doc(db, 'artifacts', appId, 'public', 'data', 'players', registrationUser.uid),
+          playerProfile,
+          { merge: true }
+        );
+
+        currentPlayerProfile = playerProfile;
+        localStorage.setItem(
+          `bec_player_${registrationUser.uid}`,
+          JSON.stringify(playerProfile)
+        );
+
+        updatePlayerNavUI();
+
+      } catch (accountError) {
+        console.error('Tournament account creation failed:', accountError);
+
+        let message = 'অ্যাকাউন্ট তৈরি করা যায়নি!';
+
+        if (accountError.code === 'auth/email-already-in-use') {
+          message = 'এই ইমেইলে আগে থেকেই অ্যাকাউন্ট আছে। আগে Player Login করুন।';
+        } else if (accountError.code === 'auth/weak-password') {
+          message = 'পাসওয়ার্ড কমপক্ষে ৬ অক্ষরের হতে হবে!';
+        } else if (accountError.code === 'auth/invalid-email') {
+          message = 'সঠিক ইমেইল ঠিকানা লিখুন!';
+        } else if (accountError.code === 'auth/credential-already-in-use') {
+          message = 'এই ইমেইল অন্য একটি অ্যাকাউন্টে যুক্ত আছে। Player Login করুন।';
+        }
+
+        showToast(message, 'error');
+        return;
+      }
+      // ==================== END PLAYER ACCOUNT ====================
+
       const xiObj = {};
       document.querySelectorAll('.xi-input').forEach(inp => {
         xiObj[inp.dataset.pos] = inp.value.trim();
@@ -6469,7 +6651,7 @@ box.innerHTML = visible.map(fx => {
       const extraAns = document.getElementById('homeRegExtraQuestionInput')?.value.trim() || '';
       const newClub = {
         id: 'club_' + Date.now(),
-        playerUid: currentPlayerProfile ? currentPlayerProfile.uid : '',
+        playerUid: registrationUser.uid,
         tournamentId: targetTourney ? targetTourney.id : 'tourney_s4_grand',
         clubName: document.getElementById('regClubName').value.trim(),
         managerName: document.getElementById('regManagerName').value.trim(),
