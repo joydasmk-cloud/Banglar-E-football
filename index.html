@@ -6942,6 +6942,24 @@ window.downloadOfficialPlayerPass = async function(clubId) {
     const tourney = tournaments.find(t => t.id === c.tournamentId);
 
     setText('passRegCode', c.playerCode);
+    // Player Code Badge Alignment
+const codeEl = passCard.querySelector('#passRegCode');
+
+if (codeEl) {
+  const codeBadge = codeEl.parentElement;
+
+  codeBadge.style.display = 'flex';
+  codeBadge.style.alignItems = 'center';
+  codeBadge.style.justifyContent = 'center';
+  codeBadge.style.textAlign = 'center';
+
+  codeEl.style.display = 'block';
+  codeEl.style.width = '100%';
+  codeEl.style.textAlign = 'center';
+  codeEl.style.whiteSpace = 'nowrap';
+  codeEl.style.fontSize = '20px';
+  codeEl.style.lineHeight = '1.2';
+}
     setText('passTournamentTag', tourney?.title || 'Banglar eFootball Championship');
     setText('passClubName', c.clubName);
     setText('passManagerName', c.managerName);
