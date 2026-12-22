@@ -6903,7 +6903,8 @@ async function generateUniquePlayerCode(clubId) {
 // ==========================================
 
 
-window.downloadOfficialPlayerPass = function(clubId) {
+
+window.downloadOfficialPlayerPass = async function(clubId) {
   const c = clubs.find(item => item.id === clubId);
 
   if (!c || c.status !== 'approved' || !c.playerCode) {
@@ -6911,135 +6912,91 @@ window.downloadOfficialPlayerPass = function(clubId) {
     return;
   }
 
-  const win = window.open('', '_blank');
+  const originalCard = document.getElementById('squadPassCard');
 
-  if (!win) {
-    showToast('Popup Block হয়েছে। Browser-এ Popup Allow করুন।', 'error');
+  if (!originalCard) {
+    showToast('Player Pass ডিজাইন পাওয়া যায়নি!', 'error');
     return;
   }
 
-  // হোমপেজের আসল Player Pass কপি
-  const originalCard = document.getElementById('squadPassCard');
-  const passCard = originalCard.cloneNode(true);
+  try {
+    // html2canvas লোড
+    if (!window.html2canvas) {
+      await new Promise((resolve, reject) => {
+        const script = document.createElement('script');
+        script.src = 'https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js';
+        script.onload = resolve;
+        script.onerror = reject;
+        document.head.appendChild(script);
+      });
+    }
 
-  const tourney = tournaments.find(t => t.id === c.tournamentId);
-  const maxStrength = tourney?.maxStrength ?? siteConfig.maxStrength;
+    // আসল Player Pass কপি
+    const passCard = originalCard.cloneNode(true);
 
-  // আসল পাসে খেলোয়াড়ের তথ্য বসানো
-  const setText = (id, value) => {
-    const el = passCard.querySelector('#' + id);
-    if (el) el.textContent = value ?? '';
-  };
+    const setText = (id, value) => {
+      const el = passCard.querySelector('#' + id);
+      if (el) el.textContent = value ?? '';
+    };
 
-  setText('passRegCode', c.playerCode);
-  setText('passTournamentTag', tourney?.title || 'Banglar eFootball Championship');
-  setText('passClubName', c.clubName);
-  setText('passManagerName', c.managerName);
-  setText('passDivision', c.division);
-  setText('passKonamiId', c.konamiId);
-  setText(
-    'passStrength',
-    `${toBn(c.strength)} / ${toBn(maxStrength)}`
-  );
-  setText('passPlaystyle', `${c.playstyle || '—'} (১১ জন)`);
+    const tourney = tournaments.find(t => t.id === c.tournamentId);
 
-  setText(
-    'passFormatBadge',
-    (tourney?.format || '৩২ দল নকআউট').split('•')[0]
-  );
+    setText('passRegCode', c.playerCode);
+    setText('passTournamentTag', tourney?.title || 'Banglar eFootball Championship');
+    setText('passClubName', c.clubName);
+    setText('passManagerName', c.managerName);
+    setText('passDivision', c.division);
+    setText('passKonamiId', c.konamiId);
+    setText('passStrength', `${c.strength} / 3200`);
+    setText('passPlaystyle', `${c.playstyle || '—'} (১১ জন)`);
+    setText('passFormatBadge', tourney?.format || '৩২ দল নকআউট');
 
-  const status = passCard.querySelector('#passStatusBadge');
-  if (status) {
-    status.innerHTML =
-      '<i class="fa-solid fa-circle-check text-turmeric-400"></i> অনুমোদিত (Approved)';
+    const status = passCard.querySelector('#passStatusBadge');
+    if (status) {
+      status.innerHTML =
+        '<i class="fa-solid fa-circle-check"></i> অনুমোদিত প্লেয়ার';
+    }
+
+    // Capture করার জন্য অস্থায়ী container
+    const wrapper = document.createElement('div');
+    wrapper.style.cssText = `
+      position: fixed;
+      left: -10000px;
+      top: 0;
+      width: 560px;
+      z-index: -1;
+    `;
+
+    passCard.style.width = '560px';
+    passCard.style.maxWidth = '560px';
+    passCard.style.position = 'relative';
+
+    wrapper.appendChild(passCard);
+    document.body.appendChild(wrapper);
+
+    await document.fonts.ready;
+
+    const canvas = await html2canvas(passCard, {
+      scale: 3,
+      backgroundColor: null,
+      useCORS: true,
+      logging: false
+    });
+
+    // PNG ডাউনলোড
+    const link = document.createElement('a');
+    link.download = `BEC-Player-Pass-${c.playerCode}.png`;
+    link.href = canvas.toDataURL('image/png');
+    link.click();
+
+    wrapper.remove();
+
+    showToast('Player Pass ছবি ডাউনলোড হয়েছে!', 'success');
+
+  } catch (error) {
+    console.error('Player Pass Download Error:', error);
+    showToast('ছবি তৈরি হয়নি। আবার চেষ্টা করুন।', 'error');
   }
-
-  // নতুন পেজে একই CSS ও Font ব্যবহার
-  win.document.open();
-  win.document.write(`
-    <!DOCTYPE html>
-    <html lang="bn">
-    <head>
-      ${document.head.innerHTML}
-      <title>Official Player Pass</title>
-
-      <style>
-        body {
-          min-height: 100vh;
-          padding: 30px 15px;
-          display: flex;
-          justify-content: center;
-          align-items: flex-start;
-          background: #F7F0E3;
-        }
-
-        #squadPassCard {
-          width: 100%;
-          max-width: 560px;
-          position: relative;
-          top: auto;
-          margin: 20px auto;
-          print-color-adjust: exact;
-          -webkit-print-color-adjust: exact;
-        }
-
-        @media print {
-          @page {
-            size: A5 portrait;
-            margin: 8mm;
-          }
-
-          body {
-            padding: 0;
-            min-height: auto;
-            background: white;
-          }
-
-          #squadPassCard {
-            width: 100%;
-            max-width: 100%;
-            margin: 0 auto;
-            break-inside: avoid;
-          }
-
-          .download-print-btn {
-            display: none !important;
-          }
-        }
-      </style>
-    </head>
-
-    <body>
-      ${passCard.outerHTML}
-
-      <button
-        class="download-print-btn"
-        onclick="window.print()"
-        style="
-          position:fixed;
-          bottom:20px;
-          right:20px;
-          z-index:9999;
-          padding:12px 22px;
-          border:0;
-          border-radius:30px;
-          background:#20421C;
-          color:white;
-          font-weight:bold;
-          cursor:pointer;
-        "
-      >
-        <i class="fa-solid fa-download"></i>
-        Download / Save as PDF
-      </button>
-    </body>
-    </html>
-  `);
-
-  win.document.close();
-  win.focus();
-
-  setTimeout(() => win.print(), 1200);
 };
 
 
