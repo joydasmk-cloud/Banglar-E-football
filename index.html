@@ -6958,7 +6958,7 @@ window.downloadOfficialPlayerPass = async function(clubId) {
     }
 
     // Capture করার জন্য অস্থায়ী container
-    const wrapper = document.createElement('div');
+  
     // Capture করার জন্য অস্থায়ী container
     const wrapper = document.createElement('div');
 
@@ -6967,13 +6967,17 @@ window.downloadOfficialPlayerPass = async function(clubId) {
       left: -10000px;
       top: 0;
       width: 560px;
-      z-index: -1;
+      min-width: 560px;
+      z-index: 999999;
     `;
 
     passCard.style.width = '560px';
+    passCard.style.minWidth = '560px';
     passCard.style.maxWidth = '560px';
+    passCard.style.boxSizing = 'border-box';
     passCard.style.position = 'relative';
-    passCard.style.position = 'relative';
+    passCard.style.display = 'block';
+
 
     wrapper.appendChild(passCard);
     document.body.appendChild(wrapper);
