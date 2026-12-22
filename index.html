@@ -904,9 +904,17 @@ header button[onclick="switchAppPage('tournaments')"]:hover,
                     <span id="passTournamentTag" class="text-[10px] font-bold text-parchment-200/90 block mt-0.5">সিজন ০৪ গ্র্যান্ড চ্যাম্পিয়নশিপ</span>
                   </div>
                 </div>
-                <span id="passRegCode" class="font-mono text-xs font-bold bg-forest-700 text-parchment-50 px-3 py-1 rounded-full border border-turmeric-400/50">
-                  #BEC-2026
-                </span>
+               
+<div class="flex flex-col items-end justify-center gap-1 text-right">
+  <span class="text-[10px] sm:text-xs font-extrabold uppercase tracking-widest text-turmeric-400">
+    SECRET PLAYER CODE
+  </span>
+
+  <span id="passRegCode" class="font-mono text-xs sm:text-sm font-extrabold text-parchment-50 tracking-wide">
+    #BEC-2026
+  </span>
+</div>
+
               </div>
 
               <div class="py-5 space-y-4">
@@ -6942,24 +6950,7 @@ window.downloadOfficialPlayerPass = async function(clubId) {
     const tourney = tournaments.find(t => t.id === c.tournamentId);
 
     setText('passRegCode', c.playerCode);
-    // Player Code Badge Alignment
-const codeEl = passCard.querySelector('#passRegCode');
-
-if (codeEl) {
-  const codeBadge = codeEl.parentElement;
-
-  codeBadge.style.display = 'flex';
-  codeBadge.style.alignItems = 'center';
-  codeBadge.style.justifyContent = 'center';
-  codeBadge.style.textAlign = 'center';
-
-  codeEl.style.display = 'block';
-  codeEl.style.width = '100%';
-  codeEl.style.textAlign = 'center';
-  codeEl.style.whiteSpace = 'nowrap';
-  codeEl.style.fontSize = '20px';
-  codeEl.style.lineHeight = '1.2';
-}
+    
     setText('passTournamentTag', tourney?.title || 'Banglar eFootball Championship');
     setText('passClubName', c.clubName);
     setText('passManagerName', c.managerName);
