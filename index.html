@@ -6959,18 +6959,20 @@ window.downloadOfficialPlayerPass = async function(clubId) {
 
     // Capture করার জন্য অস্থায়ী container
     const wrapper = document.createElement('div');
-  const cardWidth = originalCard.getBoundingClientRect().width;
+    // Capture করার জন্য অস্থায়ী container
+    const wrapper = document.createElement('div');
 
-wrapper.style.cssText = `
-  position: fixed;
-  left: -10000px;
-  top: 0;
-  width: ${cardWidth}px;
-  z-index: -1;
-`;
+    wrapper.style.cssText = `
+      position: fixed;
+      left: -10000px;
+      top: 0;
+      width: 560px;
+      z-index: -1;
+    `;
 
-   passCard.style.width = `${cardWidth}px`;
-passCard.style.maxWidth = 'none';
+    passCard.style.width = '560px';
+    passCard.style.maxWidth = '560px';
+    passCard.style.position = 'relative';
     passCard.style.position = 'relative';
 
     wrapper.appendChild(passCard);
