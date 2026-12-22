@@ -6902,6 +6902,7 @@ async function generateUniquePlayerCode(clubId) {
 // BEC OFFICIAL PLAYER PASS DOWNLOAD
 // ==========================================
 
+
 window.downloadOfficialPlayerPass = function(clubId) {
   const c = clubs.find(item => item.id === clubId);
 
@@ -6910,15 +6911,6 @@ window.downloadOfficialPlayerPass = function(clubId) {
     return;
   }
 
-  const safe = value => String(value ?? '').replace(/[&<>"']/g, ch => ({
-    '&': '&amp;',
-    '<': '&lt;',
-    '>': '&gt;',
-    '"': '&quot;',
-    "'": '&#39;'
-  }[ch]));
-
-  const tourney = tournaments.find(t => t.id === c.tournamentId);
   const win = window.open('', '_blank');
 
   if (!win) {
@@ -6926,170 +6918,118 @@ window.downloadOfficialPlayerPass = function(clubId) {
     return;
   }
 
+  // হোমপেজের আসল Player Pass কপি
+  const originalCard = document.getElementById('squadPassCard');
+  const passCard = originalCard.cloneNode(true);
+
+  const tourney = tournaments.find(t => t.id === c.tournamentId);
+  const maxStrength = tourney?.maxStrength ?? siteConfig.maxStrength;
+
+  // আসল পাসে খেলোয়াড়ের তথ্য বসানো
+  const setText = (id, value) => {
+    const el = passCard.querySelector('#' + id);
+    if (el) el.textContent = value ?? '';
+  };
+
+  setText('passRegCode', c.playerCode);
+  setText('passTournamentTag', tourney?.title || 'Banglar eFootball Championship');
+  setText('passClubName', c.clubName);
+  setText('passManagerName', c.managerName);
+  setText('passDivision', c.division);
+  setText('passKonamiId', c.konamiId);
+  setText(
+    'passStrength',
+    `${toBn(c.strength)} / ${toBn(maxStrength)}`
+  );
+  setText('passPlaystyle', `${c.playstyle || '—'} (১১ জন)`);
+
+  setText(
+    'passFormatBadge',
+    (tourney?.format || '৩২ দল নকআউট').split('•')[0]
+  );
+
+  const status = passCard.querySelector('#passStatusBadge');
+  if (status) {
+    status.innerHTML =
+      '<i class="fa-solid fa-circle-check text-turmeric-400"></i> অনুমোদিত (Approved)';
+  }
+
+  // নতুন পেজে একই CSS ও Font ব্যবহার
+  win.document.open();
   win.document.write(`
     <!DOCTYPE html>
     <html lang="bn">
     <head>
-      <meta charset="UTF-8">
-      <meta name="viewport" content="width=device-width, initial-scale=1.0">
-      <title>BEC Official Player Pass</title>
+      ${document.head.innerHTML}
+      <title>Official Player Pass</title>
 
       <style>
-        * { box-sizing: border-box; }
-
         body {
-          margin: 0;
-          padding: 30px;
-          background: #eee8dc;
-          font-family: Arial, sans-serif;
-          color: #fff;
+          min-height: 100vh;
+          padding: 30px 15px;
+          display: flex;
+          justify-content: center;
+          align-items: flex-start;
+          background: #F7F0E3;
         }
 
-        .pass {
-          max-width: 440px;
+        #squadPassCard {
+          width: 100%;
+          max-width: 560px;
+          position: relative;
+          top: auto;
           margin: 20px auto;
-          padding: 30px;
-          background: linear-gradient(145deg,#6E261B,#261B15,#152E12);
-          border: 4px solid #F2A93B;
-          border-radius: 22px;
-        }
-
-        .heading {
-          text-align: center;
-          border-bottom: 1px solid #F2A93B;
-          padding-bottom: 18px;
-        }
-
-        .heading h1 {
-          color: #F2A93B;
-          font-size: 23px;
-          margin: 5px;
-        }
-
-        .season { font-size: 12px; color: #eee; }
-
-        .code {
-          margin: 25px 0;
-          padding: 17px 8px;
-          background: #20421C;
-          border: 2px solid #F2A93B;
-          border-radius: 12px;
-          text-align: center;
-        }
-
-        .code small {
-          display: block;
-          color: #F2A93B;
-          margin-bottom: 10px;
-        }
-
-        .code strong {
-          font-size: 19px;
-          letter-spacing: 1px;
-          overflow-wrap: anywhere;
-        }
-
-        .details {
-          padding: 12px 0;
-          border-bottom: 1px solid #ffffff30;
-        }
-
-        .details small {
-          display: block;
-          color: #F2A93B;
-          margin-bottom: 5px;
-        }
-
-        .details strong { font-size: 16px; }
-
-        .approved {
-          text-align: center;
-          margin-top: 22px;
-          color: #F2A93B;
-          font-weight: bold;
-        }
-
-        .footer {
-          text-align: center;
-          font-size: 10px;
-          margin-top: 25px;
-          color: #ddd;
-        }
-
-        .print-btn {
-          display: block;
-          margin: 20px auto;
-          padding: 12px 25px;
-          background: #20421C;
-          color: white;
-          border: 0;
-          border-radius: 10px;
-          cursor: pointer;
-          font-weight: bold;
+          print-color-adjust: exact;
+          -webkit-print-color-adjust: exact;
         }
 
         @media print {
-          @page { size: A5 portrait; margin: 10mm; }
-          body { background: white; padding: 0; }
-          .pass {
-            margin: 0 auto;
-            print-color-adjust: exact;
-            -webkit-print-color-adjust: exact;
+          @page {
+            size: A5 portrait;
+            margin: 8mm;
           }
-          .print-btn { display: none; }
+
+          body {
+            padding: 0;
+            min-height: auto;
+            background: white;
+          }
+
+          #squadPassCard {
+            width: 100%;
+            max-width: 100%;
+            margin: 0 auto;
+            break-inside: avoid;
+          }
+
+          .download-print-btn {
+            display: none !important;
+          }
         }
       </style>
     </head>
 
     <body>
-      <div class="pass">
-        <div class="heading">
-          <h1>BANGLAR eFOOTBALL</h1>
-          <div class="season">OFFICIAL PLAYER IDENTITY PASS</div>
-          <p>${safe(tourney?.title || 'Banglar eFootball Championship')}</p>
-        </div>
+      ${passCard.outerHTML}
 
-        <div class="code">
-          <small>OFFICIAL SECRET PLAYER CODE</small>
-          <strong>${safe(c.playerCode)}</strong>
-        </div>
-
-        <div class="details">
-          <small>PLAYER / MANAGER NAME</small>
-          <strong>${safe(c.managerName)}</strong>
-        </div>
-
-        <div class="details">
-          <small>REGISTERED CLUB</small>
-          <strong>${safe(c.clubName)}</strong>
-        </div>
-
-        <div class="details">
-          <small>KONAMI USER ID</small>
-          <strong>${safe(c.konamiId)}</strong>
-        </div>
-
-        <div class="details">
-          <small>DIVISION / DISTRICT</small>
-          <strong>${safe(c.division)}</strong>
-        </div>
-
-        <div class="details">
-          <small>TEAM STRENGTH</small>
-          <strong>${safe(c.strength)}</strong>
-        </div>
-
-        <div class="approved">
-          ✓ OFFICIALLY APPROVED PLAYER
-        </div>
-
-        <div class="footer">
-          BANGLAR eFOOTBALL CHAMPIONSHIP<br>
-          Keep this pass as your registration proof.
-        </div>
-      </div>
-
-      <button class="print-btn" onclick="window.print()">
+      <button
+        class="download-print-btn"
+        onclick="window.print()"
+        style="
+          position:fixed;
+          bottom:20px;
+          right:20px;
+          z-index:9999;
+          padding:12px 22px;
+          border:0;
+          border-radius:30px;
+          background:#20421C;
+          color:white;
+          font-weight:bold;
+          cursor:pointer;
+        "
+      >
+        <i class="fa-solid fa-download"></i>
         Download / Save as PDF
       </button>
     </body>
@@ -7099,7 +7039,7 @@ window.downloadOfficialPlayerPass = function(clubId) {
   win.document.close();
   win.focus();
 
-  setTimeout(() => win.print(), 700);
+  setTimeout(() => win.print(), 1200);
 };
 
 
